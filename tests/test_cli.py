@@ -806,6 +806,16 @@ def test_capabilities_names_commands_that_have_no_command_model(help_color):
     assert "--action" in detailed["video blockout-task"]["options"]
 
 
+def test_agent_cli_discovers_one_command_for_a_visible_timeline(help_color):
+    result = CliRunner().invoke(cli.app, ["capabilities", "--compact"])
+    assert result.exit_code == 0, result.output
+    commands = {entry["command"]: entry for entry in json.loads(result.output)["commands"]}
+    assert "timeline create" in commands, "Agent CLI needs a command that creates a timeline on the canvas"
+    assert commands["timeline create"]["type"] == "timeline.create"
+    assert set(commands["timeline create"]["required"]) == {"document", "itemId"}
+    assert "timeline create" in commands["editor create"]["summary"]
+
+
 @pytest.mark.parametrize("live", [False, True], ids=["http", "agent"])
 def test_revision_scoped_object_queries_use_head_snapshot_before_shared_records(tmp_path, monkeypatch, live):
     import asyncio

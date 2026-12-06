@@ -20,20 +20,102 @@ from opendirector.agent.cli_transport import start_server
 from opendirector.agent.gateway import ToolResult, wait_outcome
 
 
-def test_job_wait_outcome_counts_states_and_reports_settlement():
-    window = {'jobs': [{'status': 'running'}, {'status': 'queued'}, {'status': 'succeeded'}], 'terminal': False}
-    assert wait_outcome('query', {'type': 'job.status'}, window) == {
-        'kind': 'job.status', 'settled': False, 'statuses': {'running': 1, 'queued': 1, 'succeeded': 1}}
+def test_job_wait_outcome_distinguishes_all_timeout_any_satisfied_and_zero_duration():
+    mixed = {'jobs': [{'status': 'succeeded'}, {'status': 'running'}], 'terminal': False}
+    all_expired = wait_outcome('query', {'type': 'job.status', 'waitSeconds': 60, 'until': 'all'}, mixed)
+    assert all_expired == {
+        'kind': 'job.status',
+        'settled': False,
+        'satisfied': False,
+        'until': 'all',
+        'waitSeconds': 60,
+        'statuses': {'succeeded': 1, 'running': 1},
+    }
+
+    any_satisfied = wait_outcome('query', {'type': 'job.status', 'waitSeconds': 60, 'until': 'any'}, mixed)
+    assert any_satisfied == {
+        'kind': 'job.status',
+        'settled': False,
+        'satisfied': True,
+        'until': 'any',
+        'waitSeconds': 60,
+        'statuses': {'succeeded': 1, 'running': 1},
+    }
+
+    any_expired = wait_outcome(
+        'query',
+        {'type': 'job.status', 'waitSeconds': 60, 'until': 'any'},
+        {'jobs': [{'status': 'running'}, {'status': 'queued'}], 'terminal': False},
+    )
+    assert any_expired['satisfied'] is False and any_expired['until'] == 'any'
+
+    zero_duration = wait_outcome('query', {'type': 'job.status', 'waitSeconds': 0}, mixed)
+    assert zero_duration == {
+        'kind': 'job.status',
+        'settled': False,
+        'satisfied': True,
+        'until': 'all',
+        'waitSeconds': 0,
+        'statuses': {'succeeded': 1, 'running': 1},
+    }
+
+    string_duration = wait_outcome('query', {'type': 'job.status', 'waitSeconds': '1', 'until': 'all'}, mixed)
+    assert string_duration == {
+        'kind': 'job.status',
+        'settled': False,
+        'satisfied': False,
+        'until': 'all',
+        'waitSeconds': 1.0,
+        'statuses': {'succeeded': 1, 'running': 1},
+    }
+    assert string_duration == wait_outcome('query', {'type': 'job.status', 'waitSeconds': 1, 'until': 'all'}, mixed)
+    assert wait_outcome('query', {'type': 'job.status', 'waitSeconds': '0'}, mixed) == zero_duration
+
+    omitted_duration = wait_outcome('query', {'type': 'job.status'}, mixed)
+    assert omitted_duration == zero_duration
+
     settled = {'jobs': [{'status': 'failed'}, {'status': 'succeeded'}], 'terminal': True}
-    assert wait_outcome('query', {'type': 'job.status'}, settled)['settled'] is True
-    assert wait_outcome('query', {'type': 'job.status'}, {'jobs': [], 'terminal': True}) == {
-        'kind': 'job.status', 'settled': True, 'statuses': {}}
+    assert wait_outcome('query', {'type': 'job.status', 'waitSeconds': 60}, settled) == {
+        'kind': 'job.status',
+        'settled': True,
+        'satisfied': True,
+        'until': 'all',
+        'waitSeconds': 60,
+        'statuses': {'failed': 1, 'succeeded': 1},
+    }
+    assert wait_outcome('query', {'type': 'job.status', 'waitSeconds': 60}, {'jobs': [], 'terminal': True}) == {
+        'kind': 'job.status',
+        'settled': True,
+        'satisfied': True,
+        'until': 'all',
+        'waitSeconds': 60,
+        'statuses': {},
+    }
 
 
 def test_canvas_wait_outcome_and_non_waits():
-    assert wait_outcome('query', {'type': 'canvas.status'}, {'status': 'running'}) == {
-        'kind': 'canvas.status', 'settled': False, 'status': 'running'}
-    assert wait_outcome('query', {'type': 'canvas.status'}, {'status': 'idle'})['settled'] is True
+    assert wait_outcome('query', {'type': 'canvas.status', 'waitSeconds': 30}, {'status': 'running'}) == {
+        'kind': 'canvas.status',
+        'settled': False,
+        'satisfied': False,
+        'waitSeconds': 30,
+        'status': 'running',
+    }
+    assert wait_outcome('query', {'type': 'canvas.status', 'waitSeconds': '1'}, {'status': 'running'}) == {
+        'kind': 'canvas.status',
+        'settled': False,
+        'satisfied': False,
+        'waitSeconds': 1.0,
+        'status': 'running',
+    }
+    assert wait_outcome('query', {'type': 'canvas.status', 'waitSeconds': 0}, {'status': 'running'}) == {
+        'kind': 'canvas.status',
+        'settled': False,
+        'satisfied': True,
+        'waitSeconds': 0,
+        'status': 'running',
+    }
+    assert wait_outcome('query', {'type': 'canvas.status', 'waitSeconds': 30}, {'status': 'idle'})['satisfied'] is True
     for name, arguments, value in (('query', {'type': 'job.get'}, {'status': 'running'}),
                                    ('read_project', {}, {'project': {}}),
                                    ('query', {'type': 'job.status'}, {'error': 'missing'}),
@@ -79,13 +161,33 @@ def transported(result, arguments):
 
 
 @requires_posix()
-def test_a_timed_out_wait_window_is_complete_with_an_unsettled_outcome():
-    value = {'jobs': [{'id': 'a', 'status': 'running'}], 'terminal': False}
-    response, running, finished = transported(ToolResult(value=value), {'type': 'job.status', 'waitSeconds': 60})
+@pytest.mark.parametrize(
+    ('arguments', 'value', 'expected_outcome'),
+    [
+        (
+            {'type': 'job.status', 'waitSeconds': 60, 'until': 'all'},
+            {'jobs': [{'id': 'a', 'status': 'running'}], 'terminal': False},
+            {'kind': 'job.status', 'settled': False, 'satisfied': False, 'until': 'all', 'waitSeconds': 60, 'statuses': {'running': 1}},
+        ),
+        (
+            {'type': 'job.status', 'waitSeconds': 60, 'until': 'any'},
+            {'jobs': [{'id': 'a', 'status': 'succeeded'}, {'id': 'b', 'status': 'running'}], 'terminal': False},
+            {'kind': 'job.status', 'settled': False, 'satisfied': True, 'until': 'any', 'waitSeconds': 60, 'statuses': {'succeeded': 1, 'running': 1}},
+        ),
+        (
+            {'type': 'job.status', 'waitSeconds': 0},
+            {'jobs': [{'id': 'a', 'status': 'running'}], 'terminal': False},
+            {'kind': 'job.status', 'settled': False, 'satisfied': True, 'until': 'all', 'waitSeconds': 0, 'statuses': {'running': 1}},
+        ),
+    ],
+    ids=['all-expired', 'any-satisfied', 'zero-duration'],
+)
+def test_transport_records_wait_outcome_for_all_expired_any_satisfied_and_zero_duration(arguments, value, expected_outcome):
+    response, running, finished = transported(ToolResult(value=value), arguments)
     assert response['value'] == value
     assert 'waitOutcome' not in running
     assert finished['status'] == 'complete'
-    assert finished['waitOutcome'] == {'kind': 'job.status', 'settled': False, 'statuses': {'running': 1}}
+    assert finished['waitOutcome'] == expected_outcome
 
 
 @requires_posix()

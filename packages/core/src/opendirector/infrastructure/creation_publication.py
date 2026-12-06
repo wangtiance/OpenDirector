@@ -35,6 +35,8 @@ def _canvas_placements(command, snapshot):
         payload = operation.payload
         if operation.type in {'canvas.show', 'canvas.createGeneration'} and payload.positionSpace is not None:
             target_ids[payload.item.id] = None
+        elif operation.type == 'timeline.create':
+            target_ids[payload.itemId] = None
         elif operation.type == 'canvas.move':
             target_ids.update(dict.fromkeys(move.itemId for move in payload.items if move.positionSpace is not None))
         elif operation.type == 'canvas.update' and (payload.position is not None or payload.preserveCanvasPosition):

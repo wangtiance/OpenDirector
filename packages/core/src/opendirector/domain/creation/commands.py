@@ -12,7 +12,7 @@ from .base import CanvasColor, Contract, Digest, GenerationKind, MediaKind, NonN
 from .segment_run import SegmentRunPlan
 from .canvas import GroupAssembly, CanvasItem
 from .contract_messages import contract_error, contract_text, kebab
-from .editors import EditorDocument
+from .editors import EditorDocument, TimelineDocument
 from .pipeline import PipelineCachePolicy, PipelineScope
 from opendirector.domain.rule_facts import PROMPT_MAX_LENGTH
 from .generation import GenerationSpec, Job, PromptPart, Reference
@@ -276,6 +276,13 @@ class PipelineAdopt(Contract):
     jobId: UUID = Field(description='Succeeded candidate job ID to adopt.')
 
 
+class TimelineCreate(Contract):
+    document: TimelineDocument = Field(description='New editable timeline document. Assign a fresh document ID.')
+    itemId: UUID = Field(description='Fresh canvas node ID, distinct from the document ID.')
+    title: str = Field(default='', max_length=255, description='User-visible canvas node title.')
+    position: Point = Field(default_factory=Point, description='Position on the root canvas.')
+
+
 class TimelinePublishRender(Contract):
     itemId: UUID = Field(description='Canvas item ID.')
     editorId: UUID = Field(description='Editable document ID.')
@@ -523,6 +530,7 @@ _COMMANDS = (
     ('CanvasApplyEditCommand', 'canvas.applyEdit', CanvasApplyEdit, 'Apply an editor result to a canvas item.'),
     ('VideoTrimCommand', 'video.trim', VideoTrim, 'Trim a source canvas video using its exact asset version, then publish a new video node and its edit snapshot.'),
     ('CanvasPublishMediaCommand', 'canvas.publishMedia', CanvasPublishMedia, 'Publish edited media outputs with their editor snapshot.'),
+    ('TimelineCreateCommand', 'timeline.create', TimelineCreate, 'Create an editable timeline and its visible canvas node in one command.'),
     ('TimelinePublishRenderCommand', 'timeline.publishRender', TimelinePublishRender, 'Publish a rendered timeline result.'),
     ('PipelineStartCommand', 'pipeline.start', PipelineStart, 'Compile and start a durable concurrent Pipeline execution in the background.'),
     ('PipelinePauseCommand', 'pipeline.pause', PipelineControl, 'Pause an active Pipeline execution after its in-flight steps finish.'),
@@ -548,7 +556,7 @@ _COMMANDS = (
     ('JobRecoverCommand', 'job.recover', JobControl, 'Recover an existing job without creating a new attempt.'),
     ('JobCheckpointCommand', 'job.checkpoint', JobCheckpoint, 'Persist a job execution checkpoint.'),
     ('ResultSelectCommand', 'result.select', ResultSelect, 'Adopt an existing generation result.'),
-    ('EditorCreateCommand', 'editor.create', EditorWrite, 'Create an editable document.'),
+    ('EditorCreateCommand', 'editor.create', EditorWrite, 'Create an editable document only. Use timeline create for a visible timeline.'),
     ('EditorSaveCommand', 'editor.save', EditorWrite, 'Save an editable document.'),
     ('HistoryUndoCommand', 'history.undo', HistoryReplay, 'Undo a recorded reversible command.'),
     ('HistoryRedoCommand', 'history.redo', HistoryReplay, 'Reapply an undone command.'),
@@ -560,7 +568,7 @@ for _name, _type, _payload, _description in _COMMANDS:
     COMMAND_MODELS[_type] = _model
     globals()[_name] = _model
 
-_BATCH_TYPES = {'canvas.createGeneration', 'canvas.show', 'canvas.move', 'canvas.update', 'canvas.layoutRuns', 'canvas.layoutPipelines', 'canvas.hide', 'canvas.materialize', 'canvas.applyEdit',
+_BATCH_TYPES = {'canvas.createGeneration', 'timeline.create', 'canvas.show', 'canvas.move', 'canvas.update', 'canvas.layoutRuns', 'canvas.layoutPipelines', 'canvas.hide', 'canvas.materialize', 'canvas.applyEdit',
                 'canvas.configure', 'canvas.attachEditor', 'canvas.detachEditor', 'generationSpec.create', 'generationSpec.update',
                 'reference.add', 'reference.update', 'reference.restore', 'reference.remove', 'editor.create', 'editor.save', 'result.select', 'generationSpec.setPrompt'}
 _OPERATIONS = tuple(create_model(name + 'Operation', __base__=Contract,
@@ -675,6 +683,13 @@ class QueryBase(Contract):
 
 class ProjectQuery(QueryBase):
     type: Literal['project.get'] = Field(description='Read the current project.')
+    view: Literal['full', 'summary'] = Field(default='full', description='Full snapshot or compact object summary.')
+    itemIds: tuple[UUID, ...] = Field(default=(), max_length=100, description='Canvas item IDs to scope the returned objects.')
+
+    @model_validator(mode='after')
+    def distinct_items(self):
+        unique(self.itemIds, 'queried canvas item IDs')
+        return self
 
 
 class ObjectQuery(QueryBase):
@@ -744,9 +759,19 @@ class PipelineExecutionsQuery(QueryBase):
         description='Optional canvas group ID filter.')
 
 
+class GenerationPrecheckQuery(QueryBase):
+    type: Literal['generation.precheck'] = Field(description='Validate and estimate generation configurations without creating jobs.')
+    specIds: tuple[UUID, ...] = Field(min_length=1, max_length=50, description='Target generation configuration IDs.')
+
+    @model_validator(mode='after')
+    def distinct_specs(self):
+        unique(self.specIds, 'precheck configuration IDs')
+        return self
+
+
 Query = Annotated[ProjectQuery | ObjectQuery | VersionsQuery | AssetSearchQuery | AssetUsageQuery |
                   CanvasStatusQuery | JobStatusQuery | AssetPreviewQuery | ReceiptQuery | PipelinePlanQuery |
-                  PipelineExecutionQuery | PipelineExecutionsQuery, Field(discriminator='type')]
+                  PipelineExecutionQuery | PipelineExecutionsQuery | GenerationPrecheckQuery, Field(discriminator='type')]
 
 
 class ChangedObject(Contract):

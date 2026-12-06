@@ -32,6 +32,9 @@ ENGLISH_BY_CODE = {
     'keyframe_needs_reference': 'Keyframes also need at least one ordinary reference image or video.',
     'keyframe_time': 'Each keyframe needs its own time, earlier than the end of the video and at least 1/24 second from the others.',
     'keyframe_image': 'A keyframe must be a PNG, JPEG or WebP image within the size limit.',
+    'agent_cli_login': 'The Agent CLI is not signed in, or its credential was rejected. Sign in with that CLI, or choose another runtime in the Agent panel.',
+    'agent_cli_exit': 'The Agent CLI exited before this turn finished. Check its sign-in and configuration; this turn\'s trace keeps its output.',
+    'agent_cli_output_invalid': 'The Agent CLI produced no usable output. Check its sign-in and configuration; this turn\'s trace keeps its output.',
     'higgsfield_model': 'Choose MAGI-2 with the official Higgsfield Open API address.',
     'higgsfield_key': 'Enter your Higgsfield Open KEY_ID:KEY_SECRET.',
     'higgsfield_output': 'MAGI-2 supports 1080p and whole-second durations from 4 to 30 seconds.',
@@ -174,6 +177,7 @@ ENGLISH_BY_CODE = {
     "antigravity_failed": "Antigravity did not finish this turn. Check its sign-in, the selected model, or the native trace.",
     "antigravity_denied": "Antigravity requested a tool outside OpenDirector's allowed scope. It was denied and this turn has no reply.",
     "antigravity_empty": "Antigravity returned no reply for this turn. Check the native trace.",
+    "pi_context_limit": "Pi reached the context or output token limit without generating a reply. Start a new conversation or switch to a model with a larger context window.",
     "agent_dependency_unavailable": "Bundled Agent is unavailable. Reinstall with pip install --force-reinstall opendirector; for a source checkout, use pip install -e .",
     "motion_model_missing": "No chat/agent model is configured. Add an Agent model in Model Settings first.",
     "motion_media_missing": "One or more connected media assets referenced by this composition are missing or unreadable. Reconnect the media node and try again.",
@@ -262,6 +266,32 @@ def wants_english(request: Request) -> bool:
     return wants_english_language(request.headers.get("accept-language"))
 
 
+MODEL_LIST_HINTS = {
+    401: "the key is invalid, expired, or not allowed for this address",
+    403: "this key may not access the address, or the endpoint is closed for the account",
+    404: "the address has no /models endpoint; check the Base URL, which usually ends with /v1",
+    405: "the address does not accept GET /models; check the Base URL",
+    429: "the service is rate limiting or out of quota",
+}
+
+
+def model_list_message(chinese: str) -> str | None:
+    upstream_status = re.search(r'HTTP ([0-9]{3})', chinese)
+    if not upstream_status:
+        return None
+    status = int(upstream_status[1])
+    queried = re.search(r'GET (\S+?)[）)]', chinese)
+    where = f", GET {queried[1]}" if queried else ""
+    if status >= 500:
+        hint = "the service is temporarily unavailable"
+    else:
+        hint = MODEL_LIST_HINTS.get(status, "the service returned an unexpected status")
+    return (
+        f"Could not load the model list (HTTP {status}{where}): {hint}. "
+        "Nothing was changed."
+    )
+
+
 def localized_error_for_language(
     language: str | None,
     *,
@@ -279,15 +309,17 @@ def localized_error_for_language(
     if code == 'tool_model_missing':
         return missing_tool_model_message(required_capability, english=True)
     if code == 'model_list_http_error':
-        upstream_status = re.search(r'HTTP ([0-9]{3})', chinese)
-        if upstream_status:
-            return f'Could not load the model list (HTTP {upstream_status[1]}).'
+        translated = model_list_message(chinese)
+        if translated:
+            return translated
     if code.startswith(('capability_', 'image_input_', 'tool_source_')):
         translated = english_capability_message(chinese)
         if translated:
             return translated
     if code == 'command_conflict' and chinese == '该工程标识已经使用。':
         return 'This project ID is already in use.'
+    if code == 'invalid_input' and chinese == '对象标识已存在。':
+        return 'This object ID is already in use.'
     if code == 'invalid_input' and chinese == '聊天引用超过数量上限，请移除部分引用。':
         return 'The chat reference limit was exceeded. Remove some references and retry.'
     if code == 'invalid_input' and chinese == '视频裁切需要视频来源节点。':
@@ -310,6 +342,9 @@ def localized_error_for_language(
     if generic and status in {413, 502, 504}:
         return ENGLISH_BY_STATUS[status]
     specific = None if code == "operation_rejected" else ENGLISH_BY_CODE.get(code)
+    if code.startswith('agent_cli_'):
+        detail = chinese.split('CLI 输出：', 1)[-1].strip() if 'CLI 输出：' in chinese else ''
+        return specific + (' CLI output: ' + detail if detail else '')
     if code == 'voice_provider_error':
         from opendirector.domain.voices import VOICE_MESSAGES
         detail = chinese.removeprefix(VOICE_MESSAGES[code]).strip()

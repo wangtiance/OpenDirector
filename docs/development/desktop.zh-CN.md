@@ -20,6 +20,8 @@ node apps/desktop/scripts/smoke.mjs /absolute/path/to/packaged/OpenDirector
 
 冒烟检查使用临时数据目录启动打包程序，连接内置 OpenCode，选择画布模式，并通过欢迎页导入 WAV。测试使用无需调用模型服务的本地媒体模型配置。随后拖入本地 MP4、PNG 和 WAV 文件，重开工程确认素材和节点已保存，检查 API 鉴权、渲染隔离和中英文切换，并确认隐藏窗口后 Host 仍在运行。
 
+首次启动时，冒烟测试点击拖入视频的全屏按钮，验证视频和桌面窗口进入全屏，再按 Esc 返回画布。测试也检查 Chromium 会拒绝未经用户激活的全屏请求。将 `OPENDIRECTOR_DESKTOP_EVIDENCE` 设为输出目录，可保存切换前后的截图。
+
 实时轨迹用例为合成的测试轮次提供运行标志。轨迹窗口从打包的 Host 增量读取数据并显示追加的轨迹记录。
 
 ## 终端命令

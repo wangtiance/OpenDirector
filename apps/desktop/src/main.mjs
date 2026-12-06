@@ -134,7 +134,11 @@ async function start() {
   });
   await host.ready;
   const ownedSession = session.fromPartition('persist:opendirector');
-  ownedSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
+  ownedSession.setPermissionCheckHandler(() => false);
+  ownedSession.setPermissionRequestHandler((contents, permission, callback, details) => {
+    callback(permission === 'fullscreen' && contents === window?.webContents &&
+      details.isMainFrame && ownedURL(details.requestingUrl));
+  });
   let projectSubscription;
   ownedSession.protocol.handle('opendirector', request => proxyRequest(request, host, async (url, options) => {
     const pathname = new URL(url).pathname;

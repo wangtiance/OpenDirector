@@ -308,10 +308,6 @@ export const generation = {
 
   "generation.picker.label": "Choose enabled models",
   "generation.picker.heading": "Models",
-  "generation.picker.selectedCount": {
-    one: "{count} selected",
-    other: "{count} selected",
-  },
   "generation.picker.manual": "Add manually",
   "generation.picker.loading": "Fetching…",
   "generation.picker.refresh": "Refresh list",
@@ -329,8 +325,13 @@ export const generation = {
     one: "{count} model",
     other: "{count} models",
   },
-  "generation.picker.selectAll": "Select all current results",
+  "generation.picker.selectAll": {
+    one: "Select all {count} model",
+    other: "Select all {count} models",
+  },
   "generation.picker.deselectAll": "Deselect all",
+  "generation.picker.showDetails": "Show service capabilities for {id}",
+  "generation.picker.hideDetails": "Hide service capabilities for {id}",
   "generation.picker.fetching": "Fetching the model list",
   "generation.picker.fetched": {
     one: "{count} model fetched",

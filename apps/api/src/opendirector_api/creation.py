@@ -305,12 +305,19 @@ def creation_routes(projects: CreationProjects, generation=None, prompt_optimiza
             if value.type == 'pipeline.executions.list':
                 return {'executions': await executor.history(project_id, value.groupId)}
             return await executor.status(project_id, value.objectId)
-        result = await canvas.query(value)
+        result = await canvas.query(value, generation=generation)
         if value.type == 'receipt.get':
             return localized_receipt(request, CommandReceipt.model_validate(result))
         if value.type == 'asset.preview' and 'preview' in result:
             result['preview'].pop('path')
             result['preview']['url'] = f'/api/creation/projects/{project_id}/assets/{value.objectId}/preview'
+        if value.type == 'generation.precheck' and isinstance(result, dict):
+            language = request.headers.get('accept-language')
+            for item in result.get('items', ()):
+                for issue in item.get('issues', ()):
+                    issue['message'] = localized_error_for_language(
+                        language, chinese=issue['message'], status=422, code=issue['code'],
+                    )
         return result
 
     @router.get('/projects/{project_id}/assets/{asset_id}/preview')

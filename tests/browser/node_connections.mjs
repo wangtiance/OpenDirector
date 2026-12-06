@@ -83,7 +83,7 @@ const names = {
 };
 const expected = {
   image: ["text", "image", "video", "audio", "timeline", "subject"],
-  video: ["text", "video", "timeline", "subject"],
+  video: ["text", "video", "audio", "timeline", "subject"],
   audio: ["text", "video", "audio", "timeline"],
   "subject-video": ["video"],
   "subject-image": ["image", "video", "audio"],

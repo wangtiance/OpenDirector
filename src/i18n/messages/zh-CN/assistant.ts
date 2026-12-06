@@ -57,6 +57,11 @@ export const assistant = {
   "assistant.panel.connecting": "正在连接对话服务…",
   "assistant.panel.refreshCatalog": "重新读取",
   "assistant.panel.stopped": "已停止回复",
+  "assistant.panel.editResend": "编辑并重发",
+  "assistant.panel.editingNotice": "正在编辑已停止的消息，发送后会作为新的尝试。",
+  "assistant.panel.cancelEdit": "取消编辑",
+  "assistant.panel.inheritedJobs": "已提交的任务（{{count}}）",
+  "assistant.panel.inheritedJobNotSubmitted": "未提交",
   "assistant.panel.interrupted": "回复已中断",
   "assistant.panel.send": "发送消息",
   "assistant.panel.stop": "停止回复",
@@ -101,6 +106,7 @@ export const assistant = {
   "assistant.reply.status.failed": "失败",
   "assistant.reply.status.interrupted": "已中断",
   "assistant.reply.status.unsettled": "未结束",
+  "assistant.reply.status.jobsRunning": "仍有任务运行",
   "assistant.reply.tools": {
     one: "执行记录 · {count} 次调用",
     other: "执行记录 · {count} 次调用",
@@ -108,7 +114,11 @@ export const assistant = {
   "assistant.reply.progress": "{done}/{total} 已完成",
   "assistant.reply.failedCount": "{count} 失败",
   "assistant.reply.interruptedCount": "{count} 中断",
-  "assistant.reply.unsettledCount": "{count} 次返回时任务未结束",
+  "assistant.reply.unsettledCount": {
+    one: "{count} 次等待未结束",
+    other: "{count} 次等待未结束",
+  },
+  "assistant.reply.jobsRunningCount": "{count} 次返回时仍有任务运行",
   "assistant.reply.showEarlier": {
     one: "显示更早的 {count} 次调用",
     other: "显示更早的 {count} 次调用",
@@ -137,6 +147,12 @@ export const assistant = {
   "assistant.reply.task": "任务：",
   "assistant.reply.plan": "执行计划",
   "assistant.reply.empty": "本次回复未生成内容。",
+  "assistant.failure.login":
+    "Agent 命令行未登录或凭据被拒绝：先用该命令行登录，或在助手面板改用其他运行时。",
+  "assistant.failure.exit":
+    "Agent 命令行在本轮结束前退出：请检查其登录与配置，原始输出见本轮轨迹。",
+  "assistant.failure.output":
+    "Agent 命令行返回了无法识别的内容，本轮没有回复：请检查其版本与本轮轨迹，或改用其他运行时。",
   "assistant.reply.copy": "复制",
   "assistant.reply.suggestions": "建议回复",
   "assistant.reply.useSuggestion": "用这条建议填写草稿",

@@ -74,6 +74,25 @@ Pass `--operation-id UUID` before a write subcommand for idempotent retries. Rep
 Agent 的 Shell 通过 PATH 使用同一个 `opendirector`。宿主提供受令牌保护的本轮连接、工程范围、编辑会话和执行目录，文件登记限制在本轮执行目录。每次调用产生业务活动及回执，供聊天与轨迹页展示。
 
 
+## 紧凑工程索引与生成前预检
+
+多节点工程中，除了本地精简输出 `--summary` 外，也可以用服务端紧凑摘要 `--view summary` 定位目标画布项、对象版本、活动任务与模型列表，再按 `--item-id` 读取局部对象树，避免在每轮 Agent 上下文中反复装载完整历史与长提示词（不要将 `--summary` 与 `--view summary` 或 `--item-id` 混用；Agent Shell 模式下同样保留 `turnReferences`）。批量或长时长提交前，通过 `generation precheck` 执行无副作用预检（不创建任务、不增加版本），复用提交校验提前检查模型协议、音色选择、已缓存能力状态、锁定状态、排队上限、素材可用性，并输出任务数、预计时长、服务类型及尚未检查项（`uncheckedRequirements`），由授权流程决定是否需要额外确认。
+
+```bash
+opendirector --project PROJECT_UUID project show --view summary
+opendirector --project PROJECT_UUID project show --item-id ITEM_UUID
+opendirector --project PROJECT_UUID generation precheck --spec-id SPEC_UUID_1 --spec-id SPEC_UUID_2
+```
+
+`generation precheck` 全部通过时退出码为 0，任一配置存在阻断问题时输出完整报告并返回退出码 1。Agent 工具 `read_project`（支持 `view`、`itemIds` 与 `referenceIds`）和 `query`（`generation.precheck`）共用同一后端查询契约。
+
+### Compact project views and generation precheck
+
+On multi-node projects, in addition to local `--summary`, you can inspect server-side `--view summary` first to locate canvas items, object revisions, active jobs, and models, then scope reads with `--item-id` so Agent turns do not repeatedly load unrelated long prompts and historical results (do not combine `--summary` with `--view summary` or `--item-id`; Agent Shell preserves `turnReferences`). Before submitting batch or long-duration generations, run `generation precheck` to share submission validation (model rules, voice selection, cached capability availability, locks, queue limits, and reference availability) without creating jobs or commits, returning factual task counts, estimated durations, service types, and any explicit `uncheckedRequirements` while leaving confirmation policy to the authorization flow.
+
+`generation precheck` exits with code 0 when every configuration is ready, or prints the diagnostic report and exits with code 1 when any configuration is blocked. The Agent tools `read_project` (`view`, `itemIds`, `referenceIds`) and `query` (`generation.precheck`) call the same backend query service.
+
+
 ## 检查已有生成结果
 
 `job show` / `job wait` 在任务成功后返回 `delivery`：已登记的 AssetRef、当前采用状态及展示该素材的画布项。生成成功不等于质量验收；Agent 应检查现有素材。复制到执行目录做媒体探测、抽帧和审看不需要重新发布，也不应为同一次交付新增画布项。编辑产生的新交付文件才需要登记；独立副本展示应有用户要求。
@@ -94,6 +113,10 @@ Agent 的 Shell 通过 PATH 使用同一个 `opendirector`。宿主提供受令�
 `--spec` accepts a JSON object, not a UUID, and overrides the entire `payload.spec` from `--file`. If the file already contains the configuration, use `opendirector generation-spec update --file update.json` without `--spec`. Query assets with `query object.get` and obtain preview access with `query asset.preview`; `query asset` is not supported.
 
 ## 可编辑时间线文字与跨工程包
+
+用 `opendirector timeline create --file timeline.json` 一次创建可编辑时间线及其画布节点。文件的 `payload.document` 保存完整时间线，`payload.itemId` 指定独立的新节点 ID。可选的 `title` 和 `position` 指定节点标题与画布位置。回执列出文档和节点。重试时保留相同的 `--operation-id` 和输入。仅需创建文档时使用 `editor create`。
+
+写入 `timeline.create` 历史后，请使用支持该命令的版本打开工程。若需要切回旧版，请使用执行该命令前的工程备份。
 
 时间线文字与媒体使用同一 `editor.create` / `editor.save` 文档，正文、时间、样式、层次和字体资产均保存在工程中。先通过 `query object.get` 读取文档，保留完整文档结构并携带当前 `editor_document` 版本提交；不要直接修改项目文件。`editor save --help` / `--help-field payload.document` 提供正式契约。正文来源是可选的不可变文本资产引用，不会随着来源后续变化自动改写文字。
 
@@ -124,6 +147,10 @@ Agent 在 macOS/Linux 执行目录导出失败时，输出位置可能保留不�
 Agent 执行上下文可使用相同命令，路径须位于本轮执行目录。`timeline default-font` 返回安装目录中的只读字体路径；先将该字体复制到本轮授权执行目录，再通过 `asset import` 登记，不能直接以安装路径绕过执行目录边界。不要传入其他工程或会话以绕过当前授权。包导入/导出可在编辑面板关闭时调用，MP4 合成仍需前端浏览器参与。可编辑 JSON 只描述同工程结构；含文字的时间线不能导出为 FCPXML 或旧 XML 媒体包。
 
 ### Editable timeline text and portable packages
+
+Run `opendirector timeline create --file timeline.json` to create an editable timeline and its canvas node in one command. Set `payload.document` to the complete timeline and `payload.itemId` to a fresh node ID. Use the optional `title` and `position` fields to place and name the node. The receipt lists both objects. Reuse the same `--operation-id` and inputs on retry. Use `editor create` when you only need a document.
+
+After `timeline.create` is recorded in the project history, open the project in a version that supports the command. To return to an older version, use a project backup from before the command ran.
 
 Text uses the same complete `editor.create` / `editor.save` document as media. Read the current document with `query object.get`, preserve its structure, and submit its current `editor_document` revision. The schema and nested fields are available through `editor save --help` and `--help-field payload.document`. `timeline default-font` finds the bundled offline font without opening a project; import that file into the target project before referencing its AssetRef. Text-source references retain immutable provenance and do not automatically refresh the wording.
 

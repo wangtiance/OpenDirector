@@ -20,6 +20,8 @@ The runtime preparation builds the Python wheel using the existing build backend
 
 The smoke check launches the packaged executable with isolated temporary data. It connects the bundled OpenCode, chooses Canvas mode, and imports a WAV through Welcome with a local media model configuration that needs no provider calls. It also drops local MP4, PNG, and WAV files, verifies the saved assets and nodes after reopening, checks authenticated API calls, renderer isolation and both locales, and hides the window while the Host stays running.
 
+On the first launch, the smoke test clicks the dropped video's fullscreen control, checks that the video and desktop window enter fullscreen, and presses Escape to return to the canvas. It also checks that Chromium refuses a fullscreen request without user activation. Set `OPENDIRECTOR_DESKTOP_EVIDENCE` to an output directory to capture screenshots of the transition.
+
 The live trace fixture supplies the running flag for its own synthetic turn. The trace window reads incremental data from the packaged Host and renders the appended trace record.
 
 ## Terminal command

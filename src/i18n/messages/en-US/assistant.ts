@@ -58,6 +58,11 @@ export const assistant = {
   "assistant.panel.connecting": "Connecting to the conversation service…",
   "assistant.panel.refreshCatalog": "Read again",
   "assistant.panel.stopped": "Reply stopped",
+  "assistant.panel.editResend": "Edit and resend",
+  "assistant.panel.editingNotice": "Editing a stopped message. Sending it starts a new attempt.",
+  "assistant.panel.cancelEdit": "Cancel editing",
+  "assistant.panel.inheritedJobs": "Tasks already submitted ({{count}})",
+  "assistant.panel.inheritedJobNotSubmitted": "not submitted",
   "assistant.panel.interrupted": "Reply interrupted",
   "assistant.panel.send": "Send message",
   "assistant.panel.stop": "Stop reply",
@@ -102,6 +107,7 @@ export const assistant = {
   "assistant.reply.status.failed": "Failed",
   "assistant.reply.status.interrupted": "Interrupted",
   "assistant.reply.status.unsettled": "Not finished",
+  "assistant.reply.status.jobsRunning": "Jobs running",
   "assistant.reply.tools": {
     one: "Activity · {count} call",
     other: "Activity · {count} calls",
@@ -109,7 +115,11 @@ export const assistant = {
   "assistant.reply.progress": "{done}/{total} complete",
   "assistant.reply.failedCount": "{count} failed",
   "assistant.reply.interruptedCount": "{count} interrupted",
-  "assistant.reply.unsettledCount": "{count} returned before jobs finished",
+  "assistant.reply.unsettledCount": {
+    one: "{count} wait not finished",
+    other: "{count} waits not finished",
+  },
+  "assistant.reply.jobsRunningCount": "{count} with jobs still running",
   "assistant.reply.showEarlier": {
     one: "Show {count} earlier call",
     other: "Show {count} earlier calls",
@@ -138,6 +148,12 @@ export const assistant = {
   "assistant.reply.task": "Task: ",
   "assistant.reply.plan": "Execution plan",
   "assistant.reply.empty": "This reply produced no content.",
+  "assistant.failure.login":
+    "The Agent CLI is not signed in, or its credential was rejected. Sign in with that CLI, or choose another runtime in the Agent panel.",
+  "assistant.failure.exit":
+    "The Agent CLI exited before this turn finished. Check its sign-in and configuration; this turn keeps its output in the trace.",
+  "assistant.failure.output":
+    "The Agent CLI returned output this app cannot read, so this turn has no reply. Check its version and this turn's trace, or choose another runtime.",
   "assistant.reply.copy": "Copy",
   "assistant.reply.suggestions": "Suggested replies",
   "assistant.reply.useSuggestion": "Use this suggestion as the draft text",

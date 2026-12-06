@@ -10,6 +10,7 @@ import { activityProgress, replySections, toolCounts, toolDisplayStatus, toolLab
 import type { ToolDisplayStatus } from "./assistantActivity.ts";
 import { assistantToolText } from "./assistantToolText.ts";
 import { assistantCitationFormatter } from "./assistantCitations.ts";
+import { assistantFailureText } from "./assistantFailure";
 import { defaultTranslate } from "./assistantTranslate.ts";
 import { chatTurnTiming } from "./turnTiming.ts";
 import { hidePartialSuggestionMarker, parseSuggestedReplies } from "./suggestedReplies.ts";
@@ -18,14 +19,16 @@ const STATUS: Record<ToolDisplayStatus, MessageKey> = {
   running: "assistant.reply.status.running",
   complete: "assistant.reply.status.complete",
   unsettled: "assistant.reply.status.unsettled",
+  jobsRunning: "assistant.reply.status.jobsRunning",
   failed: "assistant.reply.status.failed",
   interrupted: "assistant.reply.status.interrupted",
 };
 
 function ToolActivity({ tool, t }: { tool: ChatTool; t: Translate }) {
   const status = toolDisplayStatus(tool);
+  const statusClass = status === "jobsRunning" ? "jobs-running" : status;
   return (
-    <details className={`cw-chat-activity is-${status}`}>
+    <details className={`cw-chat-activity is-${statusClass}`}>
       <summary>
         <CanvasIcon
           name="sparkle"
@@ -77,7 +80,7 @@ function ToolGroup({ tools, t }: { tools: ChatTool[]; t: Translate }) {
         <summary>
           <CanvasIcon name="sparkle" size={15} />
           <span>{t("assistant.reply.tools", { count: tools.length })}</span>
-          <small>{t("assistant.reply.progress", { done: counts.complete, total: tools.length })}{counts.unsettled > 0 && ` · ${t("assistant.reply.unsettledCount", { count: counts.unsettled })}`}{counts.failed > 0 && ` · ${t("assistant.reply.failedCount", { count: counts.failed })}`}{counts.interrupted > 0 && ` · ${t("assistant.reply.interruptedCount", { count: counts.interrupted })}`}</small>
+          <small>{t("assistant.reply.progress", { done: counts.complete, total: tools.length })}{counts.unsettled > 0 && ` · ${t("assistant.reply.unsettledCount", { count: counts.unsettled })}`}{counts.jobsRunning > 0 && ` · ${t("assistant.reply.jobsRunningCount", { count: counts.jobsRunning })}`}{counts.failed > 0 && ` · ${t("assistant.reply.failedCount", { count: counts.failed })}`}{counts.interrupted > 0 && ` · ${t("assistant.reply.interruptedCount", { count: counts.interrupted })}`}</small>
           <CanvasIcon name="chevronRight" size={14} />
         </summary>
         {open && <div className="cw-chat-tool-group-items">
@@ -163,7 +166,7 @@ export const AssistantReply = memo(function AssistantReply({
         <summary>
           <CanvasIcon name="sparkle" size={15} />
           <span>{t("assistant.reply.tools", { count: message.tools?.length ?? 0 })}</span>
-          <small>{t("assistant.reply.progress", { done: history.complete, total: message.tools?.length ?? 0 })}{history.unsettled > 0 && ` · ${t("assistant.reply.unsettledCount", { count: history.unsettled })}`}{history.failed > 0 && ` · ${t("assistant.reply.failedCount", { count: history.failed })}`}</small>
+          <small>{t("assistant.reply.progress", { done: history.complete, total: message.tools?.length ?? 0 })}{history.unsettled > 0 && ` · ${t("assistant.reply.unsettledCount", { count: history.unsettled })}`}{history.jobsRunning > 0 && ` · ${t("assistant.reply.jobsRunningCount", { count: history.jobsRunning })}`}{history.failed > 0 && ` · ${t("assistant.reply.failedCount", { count: history.failed })}`}</small>
           <CanvasIcon name="chevronRight" size={14} />
         </summary>
         <div className="cw-chat-activity-detail">{sections.activity.map(renderPart)}</div>
@@ -186,7 +189,9 @@ export const AssistantReply = memo(function AssistantReply({
       {!message.text &&
         !message.tools?.length &&
         message.status !== "streaming" && (
-          <p className="cw-chat-progress">{t("assistant.reply.empty")}</p>
+          <p className={message.error ? "cw-chat-progress is-failed" : "cw-chat-progress"}>
+            {assistantFailureText(message, t) || t("assistant.reply.empty")}
+          </p>
         )}
       {!!message.text && message.status !== "streaming" && (
         <div className="cw-chat-message-actions">

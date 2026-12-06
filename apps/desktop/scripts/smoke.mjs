@@ -114,6 +114,7 @@ try {
     }
   }
   if (!receipt.mediaDrop || (mediaProject && receipt.mediaDrop !== mediaProject)) throw new Error('Desktop media drop was not verified');
+  if (attempt === 0 && !receipt.videoFullscreen) throw new Error('Desktop video fullscreen was not verified');
   mediaProject = receipt.mediaDrop;
   if (video) {
     if (!receipt.largeVideo || (largeVideo && JSON.stringify(largeVideo) !== JSON.stringify(receipt.largeVideo)))
@@ -126,5 +127,5 @@ try {
   if (previous && JSON.stringify(previous) !== JSON.stringify(current)) throw new Error('Reopening changed the project identities');
   previous = current;
  }
-  process.stdout.write('Packaged first run, canvas, media drag-and-drop, authenticated API, isolation, both locales, hidden-window Host, reopen and sidebar preferences: passed\n');
+  process.stdout.write('Packaged first run, canvas, media drag-and-drop, video fullscreen, authenticated API, isolation, both locales, hidden-window Host, reopen and sidebar preferences: passed\n');
 } finally { await rm(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }); }
