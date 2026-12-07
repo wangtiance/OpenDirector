@@ -72,9 +72,11 @@ for (const entry of entries) {
   const unknown = lanes.filter((lane) => !KNOWN_LANES.has(lane));
   if (unknown.length) fail(`${entry.file}: unknown lanes ${unknown.join(", ")}`);
   if (entry.helper) {
-    if (lanes.length || entry.args) fail(`${entry.file}: helper entries must not carry lanes or args`);
+    if (lanes.length || entry.args || entry.prGate) fail(`${entry.file}: helper entries must not carry lanes, args or prGate`);
     continue;
   }
+  if (entry.prGate && (!lanes.includes("extendedFixture") || entry.httpGenerationFixture))
+    fail(`${entry.file}: prGate requires the assistant fixture lane`);
   if (!lanes.length) fail(`${entry.file}: non-helper entry must declare at least one lane`);
   if (entry.previewSafe && (importsSrc || needsDevServer))
     fail(`${entry.file}: marked previewSafe but imports a dev-server module ("/src" or "/tests")`);

@@ -53,6 +53,10 @@ Budgets measure stage wall time, not the sum of parallel job limits, and never j
 
 ### 过渡与必需检查 / Transition and required checks
 
+PR 与合并组合按整个 Git 差异选择额外浏览器用例。模型设置相关改动加跑 `kling_video.mjs`（`provider_settings.mjs` 已是核心用例）；工作区或上传相关改动加跑 `workspace_modes.mjs`。共享 fixture 或检查配置有改动、差异为空或无法确认时，两条都跑。它们复用 Release 的助手 fixture 浏览器任务，失败计入原有 Release 门禁；无关改动不加跑。完整扩展套件、生产预览和性能检查仍由 Nightly 负责。
+
+PRs and merge groups select extra browser journeys from the full Git diff. Model settings changes add `kling_video.mjs` (`provider_settings.mjs` is already in the core gate); workspace or upload changes add `workspace_modes.mjs`. Both run for shared fixture or check configuration changes, empty diffs, or unproven comparisons. They reuse the Release assistant-fixture browser job, and failures count toward the existing Release gate. Unrelated changes do not add journeys. The full extended suite, production preview, and performance checks remain in Nightly.
+
 当前 [`ci.yml`](../../.github/workflows/ci.yml) 对 PR、`merge_group: checks_requested` 和 main push 开启静态门禁；纯文档 PR / 合并组合按下方白名单跳过重检查，其余仍跑全量 Python。[`nightly.yml`](../../.github/workflows/nightly.yml) 保留 gate-parity 和全量 Python flake 分诊。已注册 CI 层 mark，安全扫描见下方独立工作流；机型轴已注册并选择 CPU，合并队列强制配置与 main 证据归集仍是后续交付。当前 job 限额见下方静态检查说明；PR 和队列各 30 分钟是阶段目标，不代表已强制端到端总上限。
 
 Currently [`ci.yml`](../../.github/workflows/ci.yml) enables static checks on PRs, `merge_group: checks_requested` and main pushes. Documentation-only PRs and merge groups use the allowlist below to skip heavy checks; other changes retain full Python selection. [`nightly.yml`](../../.github/workflows/nightly.yml) retains gate parity and full-suite Python flake triage. CI-layer marks are registered. Security scanning uses the independent workflow below; CPU hardware tagging and selection are active; merge-queue enforcement and main evidence collection remain follow-up delivery. Current job limits are documented below; 30 minutes each for PR and queue are stage targets, not enforced end-to-end deadlines.

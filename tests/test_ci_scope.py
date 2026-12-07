@@ -299,7 +299,7 @@ def test_workflow_wires_every_heavy_lane_to_successful_static_scope():
     jobs = yaml.safe_load((ROOT / '.github/workflows/release-checks.yml').read_text(encoding='utf-8'))['jobs']
     assert jobs['static']['steps'][-1]['id'] == 'scope'
     assert jobs['static']['steps'][-1]['run'] == 'python scripts/ci/select_checks.py'
-    assert set(jobs['static']['outputs']) == {'run-heavy', 'run-desktop', 'scope-reason', 'changed-files'}
+    assert set(jobs['static']['outputs']) == {'run-heavy', 'run-desktop', 'scope-reason', 'changed-files', 'targeted-browser'}
     for lane in ['python', 'python-native', 'frontend', 'browser']:
         assert jobs[lane]['needs'] == 'static'
         assert "needs.static.result == 'success' && needs.static.outputs.run-heavy != 'false'" in jobs[lane]['if']
@@ -324,3 +324,43 @@ def test_ci_and_release_share_read_only_installer_checks():
     assert installers['permissions'] == {'contents': 'read'}
     assert set(installers['jobs']) == {'macos', 'windows'}
     assert workflow('desktop-release')['jobs']['attach-installers']['needs'] == 'installers'
+
+
+@pytest.mark.parametrize('event', ['pull_request', 'merge_group'])
+@pytest.mark.parametrize('paths,expected', [
+    (['src/canvas/ModelPicker.tsx'], 'model-settings'),
+    (['src/canvas/workspace/useWorkspaceTransfer.ts'], 'workspace-upload'),
+    (['tests/browser/kling_video.mjs', 'src/backend/referenceUploads.ts'], 'model-settings workspace-upload'),
+    (['tests/browser/manifest.json'], 'model-settings workspace-upload'),
+    (['tests/browser/creation_server.py'], 'model-settings workspace-upload'),
+    (['src/unrelated.ts'], ''),
+    (['docs/guide.md'], ''),
+    ([], 'model-settings workspace-upload'),
+])
+def test_targeted_browsers_follow_scope(repository, event, paths, expected):
+    repo, base = repository
+    if paths:
+        commit(repo, *paths)
+        commit(repo, 'docs/latest.md')
+    head = git(repo, 'rev-parse', 'HEAD')
+    decision = scope.select(event, base, head=head, repository=repo)
+    assert decision['targeted-browser'] == expected
+
+
+def test_targeted_browsers_fail_closed_on_missing_base_and_do_not_repeat_on_push(repository):
+    repo, base = repository
+    commit(repo, 'src/canvas/ModelPicker.tsx')
+    assert scope.select('pull_request', None, repository=repo)['targeted-browser'] == 'model-settings workspace-upload'
+    for event in ['push', 'schedule', 'workflow_dispatch']:
+        assert scope.select(event, base, repository=repo)['targeted-browser'] == ''
+
+
+def test_targeted_browsers_report_through_required_browser_matrix():
+    jobs = yaml.safe_load((ROOT / '.github/workflows/release-checks.yml').read_text(encoding='utf-8'))['jobs']
+    assert jobs['static']['outputs']['targeted-browser'] == '${{ steps.scope.outputs.targeted-browser }}'
+    step = next(step for step in jobs['browser']['steps'] if 'scripts/run-targeted-browser.mjs' in step.get('run', ''))
+    assert "matrix.journey == 'assistant'" in step['if']
+    assert step['env']['TARGETED_BROWSER'] == '${{ needs.static.outputs.targeted-browser }}'
+    assert 'node scripts/check-browser-manifest.mjs --lane extendedFixture' in step['run']
+    entries = json.loads((ROOT / 'tests/browser/manifest.json').read_text(encoding='utf-8'))['scripts']
+    assert {entry['prGate'] for entry in entries if 'prGate' in entry} == set(scope.TARGETED_BROWSER_PATHS)

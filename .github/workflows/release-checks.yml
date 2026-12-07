@@ -27,6 +27,7 @@ jobs:
     outputs:
       run-heavy: ${{ steps.scope.outputs.run-heavy }}
       run-desktop: ${{ steps.scope.outputs.run-desktop }}
+      targeted-browser: ${{ steps.scope.outputs.targeted-browser }}
       scope-reason: ${{ steps.scope.outputs.scope-reason }}
       changed-files: ${{ steps.scope.outputs.changed-files }}
     steps:
@@ -350,10 +351,11 @@ jobs:
           curl --fail --silent -H 'X-OpenDirector-Request: 1' "$CREATION_API_URL/api/voice-test-health"
           curl --silent --fail "$CREATION_WEB_URL/" >/dev/null
           node tests/browser/voice_library.mjs
-      - name: Assistant bilingual defaults and auxiliary panels
+      - name: Assistant and targeted fixture workflows
         if: always() && steps.install.outcome == 'success' && matrix.journey == 'assistant'
-        timeout-minutes: 5
+        timeout-minutes: ${{ needs.static.outputs.targeted-browser != '' && 12 || 5 }}
         env:
+          TARGETED_BROWSER: ${{ needs.static.outputs.targeted-browser }}
           CREATION_WEB_URL: http://127.0.0.1:5180
           CREATION_API_URL: http://127.0.0.1:8020
         run: |
@@ -374,6 +376,10 @@ jobs:
           node tests/browser/bilingual_defaults.mjs
           node tests/browser/assistant_auxiliary_panels.mjs
           node tests/browser/trace_original_export.mjs
+          if [ -n "$TARGETED_BROWSER" ]; then
+            node scripts/check-browser-manifest.mjs --lane extendedFixture
+            node scripts/run-targeted-browser.mjs
+          fi
       - name: Print isolated service logs on failure
         if: failure()
         run: |

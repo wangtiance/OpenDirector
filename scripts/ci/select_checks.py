@@ -20,6 +20,33 @@ DESKTOP_INPUT_FILES = {
     'package.json', 'package-lock.json', 'pyproject.toml', 'requirements.txt',
     'setup.py', 'vite.config.ts', 'tsconfig.json',
 }
+TARGETED_BROWSER_PATHS = {
+    'model-settings': (
+        'src/canvas/Model', 'src/canvas/ProviderPicker', 'src/canvas/model',
+        'src/canvas/provider', 'src/canvas/settings.css', 'src/backend/model',
+        'src/i18n/messages/en-US/settings.ts', 'src/i18n/messages/zh-CN/settings.ts',
+        'apps/api/src/opendirector_api/models.py',
+        'packages/core/src/opendirector/infrastructure/model_configs.py',
+        'packages/core/src/opendirector/domain/kling_models.py',
+        'packages/core/src/opendirector/integrations/kling_video.py',
+        'tests/browser/kling_video.mjs', 'tests/browser/provider_settings.mjs',
+    ),
+    'workspace-upload': (
+        'src/canvas/CanvasWorkspace.tsx', 'src/canvas/workspace',
+        'src/canvas/assistant-workspace.css', 'src/canvas/uploadPolicy.ts',
+        'src/canvas/useReferenceUploads.tsx', 'src/backend/referenceUploads.ts',
+        'src/backend/workspace.ts', 'apps/api/src/opendirector_api/creation.py',
+        'packages/core/src/opendirector/infrastructure/creation_uploads.py',
+        'tests/browser/workspace_modes.mjs',
+    ),
+}
+TARGETED_BROWSER_SHARED = (
+    'tests/browser/creation_server', 'tests/browser/canvas_creation.mjs',
+    'tests/browser/engine.mjs', 'tests/browser/model_picker.mjs', 'tests/browser/manifest.json',
+    '.github/workflows/ci.yml', '.github/workflows/release-checks.yml', 'scripts/ci/select_checks.py',
+    '.nvmrc', 'package.json', 'package-lock.json', 'requirements.txt', 'vite.config.ts',
+    'scripts/run-targeted-browser.mjs', 'scripts/check-browser-manifest.mjs',
+)
 REASONS = {
     'docs_only': 'Documentation only; heavy checks skipped / 纯文档，跳过重检查',
     'non_documentation': 'Code, configuration or other inputs changed / 代码、配置或其他输入有变更',
@@ -67,15 +94,26 @@ def changed_paths(event, base, *, head=None, repository=None):
         return None
 
 
+def targeted_browser(event, paths):
+    if event not in {'pull_request', 'merge_group'}:
+        return []
+    if not paths or any(path.startswith(TARGETED_BROWSER_SHARED) for path in paths):
+        return list(TARGETED_BROWSER_PATHS)
+    return [group for group, prefixes in TARGETED_BROWSER_PATHS.items()
+            if any(path.startswith(prefixes) for path in paths)]
+
+
 def select(event, base, *, head=None, repository=None):
     result = {'run-heavy': 'true', 'run-desktop': 'true',
-              'scope-reason': 'event_requires_full', 'changed-files': '0'}
+              'scope-reason': 'event_requires_full', 'changed-files': '0',
+              'targeted-browser': ' '.join(targeted_browser(event, None))}
     if event not in {'pull_request', 'merge_group', 'push'}:
         return result
     result['scope-reason'] = 'comparison_unavailable'
     paths = changed_paths(event, base, head=head, repository=repository)
     if paths is None:
         return result
+    result['targeted-browser'] = ' '.join(targeted_browser(event, paths))
     result['changed-files'] = str(len(paths))
     if not paths:
         result['scope-reason'] = 'empty_diff'
@@ -124,6 +162,9 @@ def main():
         with Path(path).open('a', encoding='utf-8') as output:
             output.write('## Check scope / 检查范围\n\n' + REASONS[result['scope-reason']]
                          + '\n\nChanged paths / 变更路径数: ' + result['changed-files'] + '\n')
+            if 'targeted-browser' in result:
+                output.write('\nTargeted browser checks / 定向浏览器检查: '
+                             + (result['targeted-browser'] or 'none') + '\n')
 
 
 if __name__ == '__main__':
