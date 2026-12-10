@@ -1,0 +1,30 @@
+{
+  "browser": "145.0.7632.6",
+  "target": "d2a4f7c332b0474d870c28685ff1a2bb4a76ad58",
+  "rows": [
+    {
+      "i": 0,
+      "firstMs": 652.7,
+      "allMs": 1086,
+      "mediaBytes": 86880,
+      "originals": 0,
+      "thumbs": 10
+    },
+    {
+      "i": 1,
+      "firstMs": 538.7,
+      "allMs": 605.4,
+      "mediaBytes": 86880,
+      "originals": 0,
+      "thumbs": 10
+    },
+    {
+      "i": 2,
+      "firstMs": 587,
+      "allMs": 670.3,
+      "mediaBytes": 86880,
+      "originals": 0,
+      "thumbs": 10
+    }
+  ]
+}
