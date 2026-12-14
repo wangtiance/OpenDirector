@@ -1,0 +1,51 @@
+name: 'OpenDirector #590 installed Windows range A/B'
+on:
+  push:
+    branches: [codex/590-windows-range-ab]
+    paths:
+      - '.github/workflows/od590-windows-range-ab.yml'
+      - 'tools/od590-windows-range-ab/**'
+permissions:
+  contents: read
+jobs:
+  playback-ab:
+    if: github.repository == 'wangtiance/OpenDirector' && github.ref == 'refs/heads/codex/590-windows-range-ab'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: ThinkFlowLab/OpenDirector
+          ref: 'dd530aa199249d2a0e671610a52f31c3ea457376'
+          path: pinned-main
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: pinned-main/.nvmrc
+      - name: Prepare the same media toolchain as mainline
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+            choco install uv --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'uv installation failed' }
+          }
+          $media = Join-Path $env:RUNNER_TEMP 'od590-media'
+          Set-Location pinned-main
+          ./apps/desktop/scripts/ffmpeg-win/fetch.ps1 $media
+          "OD590_MEDIA=$(Join-Path $media 'bin')" >> $env:GITHUB_ENV
+      - name: Measure matched NSIS installs on generated media
+        shell: pwsh
+        run: |
+          node tools/od590-windows-range-ab/run-installed-ab.mjs --repo pinned-main --ffmpeg-dir $env:OD590_MEDIA --report-dir od590-report
+          if ($LASTEXITCODE -ne 0) { throw 'A/B playback or seek evidence incomplete' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: od590-windows-range-ab
+          path: od590-report/results.json
+          if-no-files-found: warn
+          retention-days: 7
