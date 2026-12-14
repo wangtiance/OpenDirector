@@ -1,0 +1,77 @@
+name: 'OpenDirector #590 baseline diagnostic'
+on:
+  push:
+    branches: [codex/590-windows-baseline]
+    paths:
+      - '.github/workflows/od590-windows-baseline.yml'
+      - 'tools/od590-windows-baseline/**'
+permissions:
+  contents: read
+jobs:
+  windows:
+    if: github.repository == 'wangtiance/OpenDirector' && github.ref == 'refs/heads/codex/590-windows-baseline'
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: ThinkFlowLab/OpenDirector
+          ref: '4726bedbd196eaeab77193c2fae4d44013fb742c'
+          path: pinned-main
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: pinned-main/.nvmrc
+      - name: Match mainline's installed-app build
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = (Resolve-Path pinned-main).Path
+          $probe = (Resolve-Path tools/od590-windows-baseline/probe-window.mjs).Path
+          if ((git -C $source rev-parse HEAD) -ne '4726bedbd196eaeab77193c2fae4d44013fb742c') { throw 'Unexpected baseline ref' }
+          if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+            choco install uv --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'uv install failed' }
+          }
+          Set-Location $source
+          $media = Join-Path $env:RUNNER_TEMP 'od590-media'
+          ./apps/desktop/scripts/ffmpeg-win/fetch.ps1 $media
+          $env:OPENDIRECTOR_FFMPEG_DIR = Join-Path $media 'bin'
+          Copy-Item -LiteralPath $probe -Destination apps/desktop/scripts/smoke-window.mjs
+          if ((git diff --name-only HEAD) -ne 'apps/desktop/scripts/smoke-window.mjs') { throw 'Unexpected probe modifications' }
+          npm ci --prefix apps/desktop
+          if ($LASTEXITCODE -ne 0) { throw 'Desktop dependency installation failed' }
+          npm run prepare:runtime --prefix apps/desktop
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime preparation failed' }
+          npm run pack:windows --prefix apps/desktop
+          if ($LASTEXITCODE -ne 0) { throw 'Windows packaging failed' }
+          "OD590_MEDIA=$env:OPENDIRECTOR_FFMPEG_DIR" >> $env:GITHUB_ENV
+      - name: Check installed Windows first playback
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = (Resolve-Path 'pinned-main/apps/desktop/build/OpenDirector-v0.1.8-win-x64-unsigned.exe').Path
+          $target = Join-Path $env:RUNNER_TEMP 'od590-installed-app'
+          if (Test-Path $target) { throw 'Expected a disposable install location' }
+          $proc = Start-Process -FilePath $setup -ArgumentList "/S /D=$target" -Wait -PassThru
+          if ($proc.ExitCode -ne 0) { throw 'Install failed' }
+          $exe = Join-Path $target 'OpenDirector.exe'
+          try {
+            node tools/od590-windows-baseline/run-installed.mjs --engine $exe --ffmpeg-dir $env:OD590_MEDIA --report od590-report/results.json
+            if ($LASTEXITCODE -ne 0) { throw 'Playback evidence incomplete' }
+          } finally {
+            $cleanup = Start-Process -FilePath (Join-Path $target 'Uninstall OpenDirector.exe') -ArgumentList '/S' -Wait -PassThru
+            if ($cleanup.ExitCode -ne 0 -or (Test-Path $exe)) { throw 'Uninstall failed' }
+          }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: od590-windows-baseline-results
+          path: od590-report/results.json
+          retention-days: 7
+          if-no-files-found: warn
