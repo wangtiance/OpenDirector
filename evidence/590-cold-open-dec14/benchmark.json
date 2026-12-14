@@ -1,0 +1,3539 @@
+{
+  "medians": [
+    {
+      "history": 313,
+      "phase": "cold",
+      "pairs": 3,
+      "baseline": {
+        "firstMs": 1499.7,
+        "allMs": 2012
+      },
+      "candidate": {
+        "firstMs": 1123.1,
+        "allMs": 2018.2
+      }
+    },
+    {
+      "history": 313,
+      "phase": "warm",
+      "pairs": 3,
+      "baseline": {
+        "firstMs": 687.4,
+        "allMs": 756.3
+      },
+      "candidate": {
+        "firstMs": 701.4,
+        "allMs": 777.6
+      }
+    },
+    {
+      "history": 613,
+      "phase": "cold",
+      "pairs": 3,
+      "baseline": {
+        "firstMs": 2801.4,
+        "allMs": 3332.9
+      },
+      "candidate": {
+        "firstMs": 1179,
+        "allMs": 2861.2
+      }
+    },
+    {
+      "history": 613,
+      "phase": "warm",
+      "pairs": 3,
+      "baseline": {
+        "firstMs": 688.8,
+        "allMs": 750.4
+      },
+      "candidate": {
+        "firstMs": 720.5,
+        "allMs": 818.5
+      }
+    }
+  ],
+  "identicalPosterHashesInAllPairs": true,
+  "samples": [
+    {
+      "label": "baseline",
+      "phase": "cold",
+      "firstMs": 2081.1999999999534,
+      "allMs": 2916.399999999965,
+      "nodes": {
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 2081.1999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 2081.1999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 2097.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 2379.5,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 2379.5,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 2396.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 2698.6999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 2698.6999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 2713,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 2916.399999999965,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 1
+    },
+    {
+      "label": "candidate",
+      "phase": "cold",
+      "firstMs": 1102.2000000000116,
+      "allMs": 2018.2000000000116,
+      "nodes": {
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 1102.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 1102.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 1118.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 1585.2999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 1619.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 1801.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 1851.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 1885,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 2002,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 2018.2000000000116,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 1
+    },
+    {
+      "label": "baseline",
+      "phase": "warm",
+      "firstMs": 772,
+      "allMs": 830.6999999999534,
+      "nodes": {
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 772,
+          "width": 640,
+          "height": 360
+        },
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 772,
+          "width": 640,
+          "height": 360
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 772,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 800,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 814.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 814.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 814.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 814.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 830.6999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 830.6999999999534,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 1
+    },
+    {
+      "label": "candidate",
+      "phase": "warm",
+      "firstMs": 701.3999999999651,
+      "allMs": 777.5999999999767,
+      "nodes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 701.3999999999651,
+          "width": 640,
+          "height": 360
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 713.2999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 713.2999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 747.3999999999651,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 747.3999999999651,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 760.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 760.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 760.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 777.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 777.5999999999767,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 1
+    },
+    {
+      "label": "baseline",
+      "phase": "cold",
+      "firstMs": 1499.7000000000116,
+      "allMs": 1998.2000000000116,
+      "nodes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 1499.7000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 1531.5,
+          "width": 640,
+          "height": 360
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 1531.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 1664.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 1681.2999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 1731.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 1831.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 1831.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 1914.5,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 1998.2000000000116,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 2
+    },
+    {
+      "label": "candidate",
+      "phase": "cold",
+      "firstMs": 1123.0999999999767,
+      "allMs": 1739.4000000000233,
+      "nodes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 1123.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 1123.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 1139.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 1439.7000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 1439.7000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 1476.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 1606.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 1639.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 1639.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 1739.4000000000233,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 2
+    },
+    {
+      "label": "baseline",
+      "phase": "warm",
+      "firstMs": 687.3999999999651,
+      "allMs": 756.2999999999884,
+      "nodes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 687.3999999999651,
+          "width": 640,
+          "height": 360
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 695.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 695.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 726.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 726.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 726.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 740,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 740,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 740,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 756.2999999999884,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 2
+    },
+    {
+      "label": "candidate",
+      "phase": "warm",
+      "firstMs": 679.5,
+      "allMs": 768.6000000000349,
+      "nodes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 679.5,
+          "width": 640,
+          "height": 360
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 692,
+          "width": 640,
+          "height": 360
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 705,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 735.9000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 736,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 736,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 736,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 752,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 768.6000000000349,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 768.6000000000349,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 2
+    },
+    {
+      "label": "baseline",
+      "phase": "cold",
+      "firstMs": 1445.5999999999767,
+      "allMs": 2012,
+      "nodes": {
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 1445.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 1462.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 1478.5,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 1646,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 1646,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 1646,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 1862,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 1878.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 1878.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 2012,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 3
+    },
+    {
+      "label": "candidate",
+      "phase": "cold",
+      "firstMs": 1190.9000000000233,
+      "allMs": 2091.2000000000116,
+      "nodes": {
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 1190.9000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 1340.8000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 1340.8000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 1643.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 1707.5,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 1841,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 1874.100000000035,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 1874.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 2008.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 2091.2000000000116,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 3
+    },
+    {
+      "label": "baseline",
+      "phase": "warm",
+      "firstMs": 655.2999999999884,
+      "allMs": 735.2999999999884,
+      "nodes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 655.2999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 670.7000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 670.7000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 703.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 703.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 719,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 719,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 719,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 719,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 735.2999999999884,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 3
+    },
+    {
+      "label": "candidate",
+      "phase": "warm",
+      "firstMs": 901.5,
+      "allMs": 1009.7000000000116,
+      "nodes": {
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "time": 901.5,
+          "width": 640,
+          "height": 360
+        },
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "time": 929,
+          "width": 640,
+          "height": 360
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "time": 938.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "time": 978.2999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "time": 978.2999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "time": 996.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "time": 996.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "time": 996.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "time": 1009.7000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "time": 1009.7000000000116,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "aa1937e6-70e3-5848-8158-0a88e90a1aa3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6c43e185-9432-5543-86c4-f2279257eb04",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ad8481d7-d8d8-534c-a138-f9e12c0177b8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "6278f5f9-d008-5547-8f3a-44adea831be3",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "529c31e6-be21-5e3f-87a7-f500abd82de7",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "e7bb418b-6978-5f8d-a30e-83c0e21ab2d2",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0c7c6770-cdb9-53ad-9a0f-8ccd0ead393f",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "2d3327d4-3a2f-5b66-9cf9-adfb6054fc3e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "d8fc2f36-cbcb-5707-a310-cee6be38919e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "ed9123ef-4893-5014-84c9-47b728858654",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "d424504a-9969-4a6d-ab41-ee65e5e0427e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "e2f7ffab-cfa9-4183-b24e-c795cf09cfa3": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "b01c7214-5ccf-4008-8230-a580fb0b1684": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "462e06b9-e147-4929-bf04-a7ec6f9abf58": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "8748a108-cbb1-4cff-986e-4ef364d30a37": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "4cbacc1e-c626-4873-b2c7-204ef77aed84": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "6fb8d326-090d-44b1-84cf-c79fec961558": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "baf26f74-9a46-4950-9023-2abfc5da3663": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "ead7140a-c467-4e18-9786-49487a3dd625": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "94492977-0d39-4050-bdf8-747da79fd1bf": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 313,
+      "videoCount": 10,
+      "pair": 3
+    },
+    {
+      "label": "baseline",
+      "phase": "cold",
+      "firstMs": 4730.800000000047,
+      "allMs": 5546.700000000012,
+      "nodes": {
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 4730.800000000047,
+          "width": 640,
+          "height": 360
+        },
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 4781.100000000035,
+          "width": 640,
+          "height": 360
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 4781.100000000035,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 4985.300000000047,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 5066.800000000047,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 5163.400000000023,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 5263.5,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 5331.300000000047,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 5491.800000000047,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 5546.700000000012,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 1
+    },
+    {
+      "label": "candidate",
+      "phase": "cold",
+      "firstMs": 1322.2000000000116,
+      "allMs": 3938.5,
+      "nodes": {
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 1322.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 1589.600000000035,
+          "width": 640,
+          "height": 360
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 1605.5,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 2205.9000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 2205.9000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 2605.9000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 2606,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 3307.7000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 3338.5,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 3938.5,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 1
+    },
+    {
+      "label": "baseline",
+      "phase": "warm",
+      "firstMs": 859.7999999999884,
+      "allMs": 990.2000000000116,
+      "nodes": {
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 859.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 886,
+          "width": 640,
+          "height": 360
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 886,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 924,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 924,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 942.9000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 958.2999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 974,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 990.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 990.2000000000116,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 1
+    },
+    {
+      "label": "candidate",
+      "phase": "warm",
+      "firstMs": 974.5,
+      "allMs": 1057.7000000000116,
+      "nodes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 974.5,
+          "width": 640,
+          "height": 360
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 978.8999999999651,
+          "width": 640,
+          "height": 360
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 978.8999999999651,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 1011.7000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 1011.7000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 1031.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 1031.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 1031.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 1042.7000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 1057.7000000000116,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 1
+    },
+    {
+      "label": "baseline",
+      "phase": "cold",
+      "firstMs": 2611.4000000000233,
+      "allMs": 3197.399999999965,
+      "nodes": {
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 2611.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 2628.5,
+          "width": 640,
+          "height": 360
+        },
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 2644.100000000035,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 2810.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 2827.2999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 2864,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 3000,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 3027.100000000035,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 3060.2999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 3197.399999999965,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 2
+    },
+    {
+      "label": "candidate",
+      "phase": "cold",
+      "firstMs": 1088.0999999999767,
+      "allMs": 2752.6999999999534,
+      "nodes": {
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 1088.0999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 1119.7999999999884,
+          "width": 640,
+          "height": 360
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 1136.1999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 1519.899999999965,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 1553,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 1969.399999999965,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 1969.5,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 2452.6999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 2452.6999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 2752.6999999999534,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 2
+    },
+    {
+      "label": "baseline",
+      "phase": "warm",
+      "firstMs": 688.8000000000466,
+      "allMs": 750.4000000000233,
+      "nodes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 688.8000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 688.8000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 688.8000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 734.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 734.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 734.7000000000698,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 750.3000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 750.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 750.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 750.4000000000233,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 2
+    },
+    {
+      "label": "candidate",
+      "phase": "warm",
+      "firstMs": 720.5,
+      "allMs": 818.5,
+      "nodes": {
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 720.5,
+          "width": 640,
+          "height": 360
+        },
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 747.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 747.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 786.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 786.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 786.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 802.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 802.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 802.2000000000116,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 818.5,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 2
+    },
+    {
+      "label": "baseline",
+      "phase": "cold",
+      "firstMs": 2801.4000000000233,
+      "allMs": 3332.9000000000233,
+      "nodes": {
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 2801.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 2850.9000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 2850.9000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 3006.8000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 3032.9000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 3066.5,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 3182.8000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 3216.3000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 3232.8000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 3332.9000000000233,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 3
+    },
+    {
+      "label": "candidate",
+      "phase": "cold",
+      "firstMs": 1179,
+      "allMs": 2861.20000000007,
+      "nodes": {
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 1179,
+          "width": 640,
+          "height": 360
+        },
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 1194.9000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 1211.3000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 1594.5,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 1594.5999999999767,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 2030.3000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 2061.3000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 2578.4000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 2627.9000000000233,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 2861.20000000007,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 3
+    },
+    {
+      "label": "baseline",
+      "phase": "warm",
+      "firstMs": 623.8000000000466,
+      "allMs": 702.6000000000931,
+      "nodes": {
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 623.8000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 655.8000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 655.8000000000466,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 687.2000000000698,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 687.2000000000698,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 687.2000000000698,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 702.6000000000931,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 702.6000000000931,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 702.6000000000931,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 702.6000000000931,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 3
+    },
+    {
+      "label": "candidate",
+      "phase": "warm",
+      "firstMs": 672.5,
+      "allMs": 749.3000000000466,
+      "nodes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "time": 672.5,
+          "width": 640,
+          "height": 360
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "time": 688.6999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "time": 688.6999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "time": 720,
+          "width": 640,
+          "height": 360
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "time": 733,
+          "width": 640,
+          "height": 360
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "time": 733,
+          "width": 640,
+          "height": 360
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "time": 733,
+          "width": 640,
+          "height": 360
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "time": 749.1999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "time": 749.1999999999534,
+          "width": 640,
+          "height": 360
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "time": 749.3000000000466,
+          "width": 640,
+          "height": 360
+        }
+      },
+      "requests": [
+        {
+          "asset": "9b70b2e6-222e-5481-a8a2-16964078efdf",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "a7976200-ba5d-5b7b-ad03-5be3b0da121e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "b926a4c6-d82e-57f8-a00b-0ac6a99e8ae8",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "0641eea6-aea0-5424-a2e1-08b194da7b89",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "572a6623-9af8-52b2-8a9a-e8cb961129bc",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "789b237c-fc88-501b-aac9-d711560dce5e",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "906f7cd5-2887-5347-b35e-3e1568c86716",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "429b6f43-96db-51fd-9572-0c2abd864021",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7f886626-5317-5bed-9284-139613c4f3eb",
+          "type": "canvas-thumbnail"
+        },
+        {
+          "asset": "7c133abc-d86d-5f00-9f63-2809a94ce68b",
+          "type": "canvas-thumbnail"
+        }
+      ],
+      "hashes": {
+        "0b1d708b-8b4e-4777-97d6-76b529741a8e": {
+          "size": 8618,
+          "sha256": "d95630ad772a06aa015bcf844fa28580608499a11d4d99b364a247f582d2e1cb"
+        },
+        "c204b49e-d9bb-475f-b121-419d8d48d360": {
+          "size": 8216,
+          "sha256": "ee119114c939daf3df5ab59b6e78e24ee748ca3f2e01cb14f431370f1d1113c2"
+        },
+        "a028f396-5003-4f74-bd61-5ab01c8dd5f1": {
+          "size": 8682,
+          "sha256": "e832adf94c784bd3c646e7f89147c7ea348ef9168ab939aa02c23c8a2549ef04"
+        },
+        "9e9b8377-0e64-493d-9163-09da7e2e94bc": {
+          "size": 8590,
+          "sha256": "c8a15e14712208a1bfc61efc322f16496694a04e6e616f50670b2c589c1a72eb"
+        },
+        "35bee6a7-8c8b-4a7d-9c63-9de633d0d276": {
+          "size": 8374,
+          "sha256": "0f874aafe081058a17564f317cb0676fcb623d6f1821b87c18daf013e7c01a9f"
+        },
+        "5e2cd961-1f54-4b49-b1bf-89355c9b2fc0": {
+          "size": 8582,
+          "sha256": "ba28c32051560047cc52871e12faa092abc9c30da9d1fe9ecedaef31bcee71fa"
+        },
+        "af002744-166b-4306-8ab0-4bcf2c6bcd31": {
+          "size": 8570,
+          "sha256": "d7a3a8e90aab726ada1f4a9cd17904bb324fa065ee2fa86ffde49ef350d8a7f2"
+        },
+        "d2de8d80-9936-41ec-bb41-bb9b0ef8edf2": {
+          "size": 8396,
+          "sha256": "8a05e464d5e252f00f2ae2f12167d68bfd149a4ed3d28727f214d1f92ed737d1"
+        },
+        "23392f33-1992-4b6e-8144-f68d674a05d0": {
+          "size": 8538,
+          "sha256": "e8bb2dd4770e5333d5ce647ef0c83d666008a398d4965376ce6ebc8b034a863f"
+        },
+        "37c81ed1-b047-4356-b63b-316326620a98": {
+          "size": 8464,
+          "sha256": "c376d5f94f8fcfbd2d9ef597d96a25b1faac23eadc3ce9fee369315dac833f05"
+        }
+      },
+      "history": 613,
+      "videoCount": 10,
+      "pair": 3
+    }
+  ]
+}

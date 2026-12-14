@@ -1,0 +1,77 @@
+{
+  "medians": [
+    {
+      "history": 313,
+      "phase": "cold",
+      "pairs": 3,
+      "baseline": {
+        "firstMs": 1499.7,
+        "allMs": 2012
+      },
+      "candidate": {
+        "firstMs": 1123.1,
+        "allMs": 2018.2
+      }
+    },
+    {
+      "history": 313,
+      "phase": "warm",
+      "pairs": 3,
+      "baseline": {
+        "firstMs": 687.4,
+        "allMs": 756.3
+      },
+      "candidate": {
+        "firstMs": 701.4,
+        "allMs": 777.6
+      }
+    },
+    {
+      "history": 613,
+      "phase": "cold",
+      "pairs": 3,
+      "baseline": {
+        "firstMs": 2801.4,
+        "allMs": 3332.9
+      },
+      "candidate": {
+        "firstMs": 1179,
+        "allMs": 2861.2
+      }
+    },
+    {
+      "history": 613,
+      "phase": "warm",
+      "pairs": 3,
+      "baseline": {
+        "firstMs": 688.8,
+        "allMs": 750.4
+      },
+      "candidate": {
+        "firstMs": 720.5,
+        "allMs": 818.5
+      }
+    }
+  ],
+  "identicalPosterHashesInAllPairs": true,
+  "base": "062f2a92004d2bec2b7d1117537a230a853bf3cb",
+  "testedLocalHead": "9cb9403a40e37de494c15e6d7426f211bd72b91c",
+  "testedTree": "9437d0e34968d3d4eaef1573cc74604bd50140e6",
+  "linux": "same isolated Linux VM for both arms",
+  "node": "24.24.0",
+  "python": "3.12.16",
+  "chromium": "145.0.7632.6",
+  "playwright": "1.58.2",
+  "fixture": {
+    "nodes": 61,
+    "visibleVideoNodes": 10,
+    "codec": "1080p H.264",
+    "durationSeconds": 18,
+    "bytesPerVideo": 28200000
+  },
+  "cold": "New API process and browser context. OS page cache not cleared.",
+  "warm": "Same API process; fresh browser context.",
+  "timing": "Navigation start to poster decode and next animation frame; not editing or original playback readiness.",
+  "prePlayContentRequests": 0,
+  "originalRawResultsSha256": "301d5ef03998326592df215aebda1b9ea60b4ed88e0dfbd16d4f5a1e20ac8e14"
+}
