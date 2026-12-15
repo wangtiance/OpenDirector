@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { randomUUID, createHash } from 'node:crypto';
 import { createReadStream } from 'node:fs';
-import { mkdir, writeFile, stat } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, stat } from 'node:fs/promises';
 import { resolve, join, dirname } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { createFixtures } from './fixtures.mjs';
+import { waitForAppDocument } from './app-document.mjs';
 
 const [exe, ffmpeg, output, installer, origin] = process.argv.slice(2).map((v,i)=>i===4?v:resolve(v));
 const sha = '22fe408636891a6b7b67b42cfa4fb87231788ff0';
@@ -18,7 +19,7 @@ const root = join(tmp,'workspace'), frameDir = join(tmp,'frames');
 await mkdir(frameDir,{recursive:true});
 await mkdir(output,{recursive:true});
 const id=randomUUID(), route='/api/creation/projects/'+id;
-let stage='fixture', seq=0, frames=[], capError, running, capture, p, api;
+let stage='fixture', seq=0, frames=[], capError, running, capture, p, api, activeProfile;
 const report={head:sha, runner:process.env.ImageOS, packageOrigin:origin, pass:false, stages:[]};
 await writeFile(join(output,'result.json'),JSON.stringify(report,null,2));
 const h=createHash('sha256');
@@ -59,6 +60,7 @@ async function connect(url) {
 }
 async function launch(phase,port) {
   const profile=join(tmp,phase);
+  activeProfile=profile;
   await mkdir(profile,{recursive:true});
   await writeFile(join(profile,'locale'),'en-US');
   p=spawn(exe,['--remote-debugging-address=127.0.0.1','--remote-debugging-port='+port],{
@@ -74,6 +76,7 @@ async function launch(phase,port) {
   },'No installed Electron canvas CDP target',90000);
   api=await connect(tab.webSocketDebuggerUrl);
   await api.send('Page.enable');
+  await waitForAppDocument(api.exec, { timeoutMs: 30_000, log: console.log });
   await api.exec("localStorage.setItem('opendirector.modelSetup.v1','dismissed');localStorage.setItem('opendirector.locale.v1','en-US');true");
 }
 async function stop(){
@@ -230,6 +233,10 @@ try{
 }catch(e){
   report.failure={stage,error:e.message};
   console.error(e.stack);
+  if(activeProfile){
+    const log=await readFile(join(activeProfile,'logs','desktop.log'),'utf8').catch(()=>null);
+    if(log)await writeFile(join(output,'desktop-startup.log'),log);
+  }
 }finally{
   running=false;await capture;
   if(capError||frames.length){
@@ -240,3 +247,4 @@ try{
   await writeFile(join(output,'result.json'),JSON.stringify(report,null,2)+'\n');
   if(!report.pass)process.exitCode=1;
 }
+
