@@ -1,0 +1,100 @@
+name: 'OpenDirector #879 Windows acceptance recording'
+on:
+  push:
+    branches: [codex/879-windows-acceptance]
+    paths:
+      - '.github/workflows/od879-windows-acceptance.yml'
+      - 'tools/od879-windows-acceptance/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  installed-canvas:
+    if: github.repository == 'wangtiance/OpenDirector' && github.ref == 'refs/heads/codex/879-windows-acceptance'
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: wangtiance/OpenDirector
+          ref: '22fe408636891a6b7b67b42cfa4fb87231788ff0'
+          path: exact-head
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version-file: exact-head/.nvmrc
+      - name: Prepare pinned media toolchain
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git -C exact-head rev-parse HEAD) -ne '22fe408636891a6b7b67b42cfa4fb87231788ff0') { throw 'Wrong product source' }
+          $media = Join-Path $env:RUNNER_TEMP 'od879-media'
+          Push-Location exact-head
+          ./apps/desktop/scripts/ffmpeg-win/fetch.ps1 $media
+          if ($LASTEXITCODE -ne 0) { throw 'Media tool bootstrap failed' }
+          Pop-Location
+          "OD879_MEDIA=$(Join-Path $media 'bin')" >> $env:GITHUB_ENV
+      - name: Retrieve exact-head Release artifact if accessible
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $pkg = Join-Path $env:RUNNER_TEMP 'od879-release'
+          gh run download 49549342574 -R ThinkFlowLab/OpenDirector -n desktop-windows -D $pkg
+          if ($LASTEXITCODE -eq 0) {
+            $installer = Get-ChildItem $pkg -Filter 'OpenDirector-*-win-x64-unsigned.exe' -Recurse | Select-Object -First 1
+            if ($installer) {
+              "OD879_INSTALLER=$($installer.FullName)" >> $env:GITHUB_ENV
+              "OD879_ORIGIN=upstream-release-49549342574" >> $env:GITHUB_ENV
+              exit 0
+            }
+          }
+          Write-Host 'Release package unavailable to the fork token; rebuild the pinned unmodified product.'
+          exit 0
+      - name: Build exact-head NSIS installer if Release artifact is unavailable
+        if: env.OD879_INSTALLER == ''
+        shell: pwsh
+        working-directory: exact-head/apps/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+            choco install uv --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'uv installation failed' }
+          }
+          $env:OPENDIRECTOR_FFMPEG_DIR = $env:OD879_MEDIA
+          npm ci --no-audit --no-fund
+          if ($LASTEXITCODE -ne 0) { throw 'npm ci failed' }
+          node scripts/prepare-runtime.mjs
+          if ($LASTEXITCODE -ne 0) { throw 'Runtime preparation failed' }
+          npm run pack:windows
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS packaging failed' }
+          if (git diff --name-only HEAD) { throw 'Tracked product sources changed' }
+          $installer = Get-ChildItem build -Filter 'OpenDirector-*-win-x64-unsigned.exe' | Select-Object -First 1
+          if (-not $installer) { throw 'Pinned Windows installer not found' }
+          "OD879_INSTALLER=$($installer.FullName)" >> $env:GITHUB_ENV
+          "OD879_ORIGIN=unmodified-exact-head-build" >> $env:GITHUB_ENV
+      - name: Install and record real canvas playback, unbuffered seek, and Retry
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $install = Join-Path $env:RUNNER_TEMP 'OD879-Installed'
+          $p = Start-Process -FilePath $env:OD879_INSTALLER -ArgumentList "/S /D=$install" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "NSIS install failed: $($p.ExitCode)" }
+          $engine = Join-Path $install 'OpenDirector.exe'
+          if (-not (Test-Path $engine -PathType Leaf)) { throw 'Installed OpenDirector not found' }
+          node tools/od879-windows-acceptance/accept.mjs $engine $env:OD879_MEDIA od879-report $env:OD879_INSTALLER $env:OD879_ORIGIN
+          if ($LASTEXITCODE -ne 0) { throw 'Windows acceptance or recording incomplete. See result.json.' }
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: od879-windows-acceptance
+          path: od879-report
+          if-no-files-found: warn
+          retention-days: 14
