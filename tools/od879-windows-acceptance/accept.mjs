@@ -145,7 +145,7 @@ try{
   report.fixture={bytes:clip.size,sha256:clip.fingerprint,duration:clip.seconds};
   enter('Import saved synthetic 4K original');
   await launch('import',19379);
-  const created=await request('/commands',{type:'project.create',projectId:id,commandId:randomUUID(),payload:{name:'Windows acceptance | #879 · 22fe4086'}});
+  const created=await request('/commands',{type:'project.create',projectId:id,commandId:randomUUID(),payload:{name:'Windows acceptance - 879 - 22fe4086'}});
   assert.ok(created.status>=200&&created.status<300,'Project creation HTTP '+created.status);
   await openCanvas();
   const {root:doc}=await api.send('DOM.getDocument');
