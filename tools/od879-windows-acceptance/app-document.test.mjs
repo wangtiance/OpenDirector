@@ -55,3 +55,13 @@ test('never reports readiness for permanent denied storage or dead Host',async()
   await assert.rejects(waitForAppDocument(e=>run(e,{...ready,localStorage:store,fetch:async()=>{throw TypeError('Failed to fetch');}}),clock()),/host-unavailable.*TypeError/);
 });
 
+
+test('does not navigate while initial document is still interactive, even with a live Host', async()=>{
+  let n=0, fetched=0;
+  const result=await waitForAppDocument(expr=>run(expr,{
+    ...ready,document:{readyState:++n===1?'interactive':'complete'},
+    localStorage:store,fetch:async()=>{fetched++;return host;},
+  }),clock());
+  assert.equal(result.ready,'complete');assert.equal(n,2);assert.equal(fetched,1);
+});
+

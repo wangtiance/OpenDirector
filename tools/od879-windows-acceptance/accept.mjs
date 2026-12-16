@@ -77,6 +77,14 @@ async function launch(phase,port) {
   api=await connect(tab.webSocketDebuggerUrl);
   await api.send('Page.enable');
   await waitForAppDocument(api.exec, { timeoutMs: 30_000, log: console.log });
+  // Electron creates this BrowserWindow hidden and shows it only after its
+  // initial loadURL resolves. Do not replace that initial navigation.
+  await until(() => {
+    const result = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
+      '(Get-Process -Id ' + p.pid + ' -ErrorAction Stop).MainWindowHandle.ToInt64()'],
+      { encoding: 'utf8', timeout: 4000, windowsHide: true });
+    return result.status === 0 && /^[1-9]\d*$/.test(result.stdout.trim());
+  }, 'Initial installed app window was not shown', 30000);
   await api.exec("localStorage.setItem('opendirector.modelSetup.v1','dismissed');localStorage.setItem('opendirector.locale.v1','en-US');true");
 }
 async function stop(){
@@ -247,4 +255,5 @@ try{
   await writeFile(join(output,'result.json'),JSON.stringify(report,null,2)+'\n');
   if(!report.pass)process.exitCode=1;
 }
+
 

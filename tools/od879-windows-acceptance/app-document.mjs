@@ -11,7 +11,7 @@ export async function waitForAppDocument(evaluate, {
     try {
       last = await evaluate(`(async () => {
         const result = { protocol: location.protocol, host: location.hostname, ready: document.readyState };
-        if (result.protocol !== 'opendirector:' || result.host !== 'app' || result.ready === 'loading')
+        if (result.protocol !== 'opendirector:' || result.host !== 'app' || result.ready !== 'complete')
           return {...result, state: 'document-not-committed'};
         try { void localStorage.length; }
         catch (error) { return {...result, state: 'storage-unavailable', error: error.name}; }
@@ -36,4 +36,5 @@ export async function waitForAppDocument(evaluate, {
   } while (now() < end);
   throw new Error('Installed renderer/Host not ready; last state: ' + JSON.stringify(last));
 }
+
 
