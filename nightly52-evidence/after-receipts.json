@@ -1,0 +1,76 @@
+{
+  "requests": [
+    {
+      "type": "generation.submit",
+      "payload": {
+        "specId": "6de4f214-c894-47bc-8b67-1c6ae13eef91",
+        "expectedSpecRevision": 1,
+        "originItemId": "27086c65-6e72-4b32-a51f-506406765fdc",
+        "adoptionPolicy": "if_current",
+        "batchId": "c816102b-6caa-4462-8c50-68054767e731",
+        "batchCount": 2,
+        "showAdditionalResult": false
+      },
+      "receipt": {
+        "commandId": "196d79fa-1e27-466e-b22b-b0dce30cc31d",
+        "projectId": "4ceb66d9-c8d4-447f-bce1-7d909d16214c",
+        "inputFingerprint": "b76d1155bf2882180fe54544f85afa46d5fd65ca43e02b9e6a0e9ca3dd754708",
+        "status": "accepted",
+        "changed": [
+          {
+            "objectType": "canvas_item",
+            "id": "27086c65-6e72-4b32-a51f-506406765fdc",
+            "revision": 2
+          },
+          {
+            "objectType": "generation_spec",
+            "id": "6de4f214-c894-47bc-8b67-1c6ae13eef91",
+            "revision": 2
+          },
+          {
+            "objectType": "job",
+            "id": "1e39f74c-eada-59bd-ae43-92325f8e9622",
+            "revision": 1
+          },
+          {
+            "objectType": "job",
+            "id": "695316d7-6d46-5ba5-a279-912f7158015f",
+            "revision": 1
+          }
+        ],
+        "jobIds": [
+          "1e39f74c-eada-59bd-ae43-92325f8e9622",
+          "695316d7-6d46-5ba5-a279-912f7158015f"
+        ],
+        "issues": [],
+        "eventCursor": 3
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "1e39f74c-eada-59bd-ae43-92325f8e9622",
+      "status": "succeeded",
+      "batchId": "c816102b-6caa-4462-8c50-68054767e731",
+      "adoptionPolicy": "if_current",
+      "asset": {
+        "assetId": "2472705f-3a5c-545a-8461-c143c39be126",
+        "revision": 1,
+        "fingerprint": "sha256:2df5cb097b14fcb9a7dd6340a645454d3b563ce73739b310e97f808437c8806e",
+        "kind": "image"
+      }
+    },
+    {
+      "id": "695316d7-6d46-5ba5-a279-912f7158015f",
+      "status": "succeeded",
+      "batchId": "c816102b-6caa-4462-8c50-68054767e731",
+      "adoptionPolicy": "candidate_only",
+      "asset": {
+        "assetId": "7bec26e9-7bab-5854-b1e9-391233012662",
+        "revision": 1,
+        "fingerprint": "sha256:2df5cb097b14fcb9a7dd6340a645454d3b563ce73739b310e97f808437c8806e",
+        "kind": "image"
+      }
+    }
+  ]
+}

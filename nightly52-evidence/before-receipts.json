@@ -1,0 +1,85 @@
+{
+  "requests": [
+    {
+      "type": "generation.submit",
+      "payload": {
+        "specId": "60a1400f-d70e-4ab9-b818-cc08f4b4a56c",
+        "expectedSpecRevision": 1,
+        "originItemId": "17588f62-3cd9-4837-8c2c-e419f7928ada",
+        "adoptionPolicy": "if_current",
+        "batchId": "f1350396-c008-469d-9b82-e421b19e906a",
+        "showAdditionalResult": false
+      },
+      "receipt": {
+        "commandId": "9defd49c-41e4-4b2c-b0af-438690ef2edd",
+        "projectId": "ffa00958-1afe-4a10-a20e-b5d160948a8c",
+        "inputFingerprint": "6206cd62e4ec96b1adad158c4030d5a7a81f1f92091e3aae4d4bf72d89d00f64",
+        "status": "accepted",
+        "changed": [
+          {
+            "objectType": "canvas_item",
+            "id": "17588f62-3cd9-4837-8c2c-e419f7928ada",
+            "revision": 2
+          },
+          {
+            "objectType": "generation_spec",
+            "id": "60a1400f-d70e-4ab9-b818-cc08f4b4a56c",
+            "revision": 2
+          },
+          {
+            "objectType": "job",
+            "id": "6bba930f-2e04-57f4-9c2d-da25d7c0a2ac",
+            "revision": 1
+          }
+        ],
+        "jobIds": [
+          "6bba930f-2e04-57f4-9c2d-da25d7c0a2ac"
+        ],
+        "issues": [],
+        "eventCursor": 3
+      }
+    },
+    {
+      "type": "generation.submit",
+      "payload": {
+        "specId": "60a1400f-d70e-4ab9-b818-cc08f4b4a56c",
+        "expectedSpecRevision": 1,
+        "originItemId": "17588f62-3cd9-4837-8c2c-e419f7928ada",
+        "adoptionPolicy": "candidate_only",
+        "batchId": "f1350396-c008-469d-9b82-e421b19e906a",
+        "showAdditionalResult": true
+      },
+      "receipt": {
+        "commandId": "ed7b5774-0192-41bd-93e9-720cf03e6d0a",
+        "projectId": "ffa00958-1afe-4a10-a20e-b5d160948a8c",
+        "inputFingerprint": "41e41e34f3ee161069ba3466a9c6d09518d1c65f45c8aeaa5e8cbb617025ee5f",
+        "status": "rejected",
+        "changed": [],
+        "jobIds": [],
+        "issues": [
+          {
+            "code": "revision_conflict",
+            "message": "内容在读取后已被修改：当前版本为 2，提供的是 1。请重新读取后再试。",
+            "objectId": "60a1400f-d70e-4ab9-b818-cc08f4b4a56c",
+            "field": null
+          }
+        ],
+        "eventCursor": 5
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "6bba930f-2e04-57f4-9c2d-da25d7c0a2ac",
+      "status": "succeeded",
+      "batchId": "f1350396-c008-469d-9b82-e421b19e906a",
+      "adoptionPolicy": "if_current",
+      "asset": {
+        "assetId": "4d25bc79-74e3-5b85-815e-4cf9ba94b15d",
+        "revision": 1,
+        "fingerprint": "sha256:2df5cb097b14fcb9a7dd6340a645454d3b563ce73739b310e97f808437c8806e",
+        "kind": "image"
+      }
+    }
+  ]
+}
