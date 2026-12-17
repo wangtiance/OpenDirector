@@ -1,0 +1,4 @@
+Local candidate: 188ede8ff64ec5a3097472141b299b23447afdfe
+Base: 840763e7991017791915c141c131eb58ede7f22e
+Tree: c7cd6308b6b86aa834f6eb07cf89656b426bf20c
+Linux Chromium and simulated image provider. No live provider or upstream Nightly run.

@@ -1,0 +1,12 @@
+PASS video: immediate feedback, double click, effective mode, result and reload
+PASS image: stalled tool history cannot block accepted/cancelled status
+PASS cancel during delivery: original accepted task cancelled
+PASS batch cancel during delivery: rejection does not skip other jobs
+PASS cancel while saving: no generation request
+PASS rejected submit: activity clears and retry works
+PASS slow old media: new task activity and cancellation remain independent
+PASS lost reply and reload: one original task remains active
+PASS explicit batch: one command admits both jobs; cancel stops both
+PASS evidence: same-tip simulated batch completed twice and shows adopted result
+PASS history locale change: existing jobs translate without changing execution records
+PASS tool: immediate preparation before draft save and one accepted task

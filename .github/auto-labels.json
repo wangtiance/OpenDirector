@@ -1,5 +1,0 @@
-{
-  "baseUrl": "https://api.deepseek.com",
-  "model": "deepseek-flash",
-  "minimumConfidence": 0.8
-}
