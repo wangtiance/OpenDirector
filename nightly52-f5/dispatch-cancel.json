@@ -1,0 +1,51 @@
+{
+  "testedHead": "c97f4cb8e21371ba60e88338438b80ac38144edd",
+  "simulatedProvider": true,
+  "submitCount": 1,
+  "receipt": {
+    "commandId": "2d93c707-c06f-4b3e-a9f3-ee53e9d79f7d",
+    "projectId": "3e4964d2-63b8-41f8-9afd-c7e20375a187",
+    "inputFingerprint": "2f92ccbd54a7e732aa3e13a59103566ebc4fc2c1dc249b2fd3ad0b8ad9db8c06",
+    "status": "accepted",
+    "changed": [
+      {
+        "objectType": "canvas_item",
+        "id": "996b8364-8f98-43ea-8b0b-20840aea5240",
+        "revision": 2
+      },
+      {
+        "objectType": "generation_spec",
+        "id": "44fef7d4-f006-4235-84a8-ba3c7a57b77b",
+        "revision": 3
+      },
+      {
+        "objectType": "job",
+        "id": "0fff8773-74a5-52ad-9d6a-dbf6a3edde62",
+        "revision": 1
+      },
+      {
+        "objectType": "job",
+        "id": "d62246c6-5747-5223-aedd-cff7a6c44341",
+        "revision": 1
+      }
+    ],
+    "jobIds": [
+      "0fff8773-74a5-52ad-9d6a-dbf6a3edde62",
+      "d62246c6-5747-5223-aedd-cff7a6c44341"
+    ],
+    "issues": [],
+    "eventCursor": 4
+  },
+  "jobsAfterReload": [
+    {
+      "id": "d62246c6-5747-5223-aedd-cff7a6c44341",
+      "status": "cancelled",
+      "cancelRequested": true
+    },
+    {
+      "id": "0fff8773-74a5-52ad-9d6a-dbf6a3edde62",
+      "status": "cancelled",
+      "cancelRequested": true
+    }
+  ]
+}
