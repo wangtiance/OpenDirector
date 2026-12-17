@@ -1,0 +1,6 @@
+head=a4463add355616c43028dcdda182972e8bdc8591
+tree=ff11a48e2d5b1b8bbd52f1d80e118f59ae3fbcd7
+parents=ddb4bd67a49a6ea32bd6038c2b2bc8807695ebc1 602f399b47c1886ea98bf0b1d9641cc5c59e2aab
+public_head=0c38b57dfe4c765278456abd0afde807edffb9ba
+base=602f399b47c1886ea98bf0b1d9641cc5c59e2aab
+local isolated Chromium/session fixtures only; recordings contain no live provider results.
