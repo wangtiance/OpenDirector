@@ -1,0 +1,90 @@
+{
+  "commit": "6a3922629b7b59fcc45277ef92f40aeec2284dc4",
+  "simulatedProvider": true,
+  "receipt": {
+    "commandId": "34a1e9d7-66d6-44b3-a9d2-32715fe6955d",
+    "projectId": "cc424250-eea3-4191-8106-15b06341c57c",
+    "inputFingerprint": "3a22470eef3369c68bed855a6410d8c10dbdae384e1911b7ab05f21054cdd4e6",
+    "status": "accepted",
+    "changed": [
+      {
+        "objectType": "canvas_item",
+        "id": "08cccb54-271b-433c-8ffc-653daec12768",
+        "revision": 2
+      },
+      {
+        "objectType": "generation_spec",
+        "id": "d425ed44-9faa-4a62-b857-653c3293df1c",
+        "revision": 2
+      },
+      {
+        "objectType": "job",
+        "id": "f1c8502c-bb7a-55a0-b044-759179f35420",
+        "revision": 1
+      }
+    ],
+    "jobIds": [
+      "f1c8502c-bb7a-55a0-b044-759179f35420"
+    ],
+    "issues": [],
+    "eventCursor": 3
+  },
+  "initial": {
+    "id": "f1c8502c-bb7a-55a0-b044-759179f35420",
+    "status": "queued",
+    "phase": "queued"
+  },
+  "fresh": {
+    "automatic": {
+      "original": {
+        "id": "f1c8502c-bb7a-55a0-b044-759179f35420",
+        "status": "interrupted",
+        "phase": "queued"
+      },
+      "receipt": {
+        "commandId": "34a1e9d7-66d6-44b3-a9d2-32715fe6955d",
+        "projectId": "cc424250-eea3-4191-8106-15b06341c57c",
+        "inputFingerprint": "3a22470eef3369c68bed855a6410d8c10dbdae384e1911b7ab05f21054cdd4e6",
+        "status": "accepted",
+        "changed": [
+          {
+            "objectType": "canvas_item",
+            "id": "08cccb54-271b-433c-8ffc-653daec12768",
+            "revision": 2
+          },
+          {
+            "objectType": "generation_spec",
+            "id": "d425ed44-9faa-4a62-b857-653c3293df1c",
+            "revision": 2
+          },
+          {
+            "objectType": "job",
+            "id": "f1c8502c-bb7a-55a0-b044-759179f35420",
+            "revision": 1
+          }
+        ],
+        "jobIds": [
+          "f1c8502c-bb7a-55a0-b044-759179f35420"
+        ],
+        "issues": [],
+        "eventCursor": 3
+      },
+      "provider_calls": []
+    },
+    "final": {
+      "id": "f1c8502c-bb7a-55a0-b044-759179f35420",
+      "status": "interrupted",
+      "phase": "queued"
+    },
+    "after_calls": []
+  },
+  "final": [
+    {
+      "id": "f1c8502c-bb7a-55a0-b044-759179f35420",
+      "status": "succeeded"
+    }
+  ],
+  "providerCallIds": [
+    "f1c8502c-bb7a-55a0-b044-759179f35420"
+  ]
+}
