@@ -1,0 +1,53 @@
+name: Verify PR 1214 scheduled baseline selection
+on:
+  push:
+    branches:
+      - 'codex/verify-1214-scheduled-baseline-20261222'
+    paths:
+      - '.github/workflows/verify-1214-scheduled-baseline.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Replay the pinned scheduled selection step on real upstream artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Hosted replay run: $GITHUB_RUN_ID"
+          echo "Candidate SHA: 3a6a1f4b857f1f7eacb3c513f861484282c8ad12"
+          echo "Replayed upstream context: run 50863263203; schedule/main"
+          echo "GitHub CLI version:"
+          gh --version
+          export GITHUB_EVENT_NAME=schedule GITHUB_REF_NAME=main GITHUB_REPOSITORY=ThinkFlowLab/OpenDirector
+          (
+            set -u
+            mkdir -p previous-benchmark
+            scope=()
+            if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+              scope=(--branch "$GITHUB_REF_NAME" --event schedule)
+            fi
+            ids="$(gh run list --workflow nightly.yml --repo "$GITHUB_REPOSITORY" "${scope[@]}" --limit 20 \
+              --json databaseId,status \
+              --jq "[.[] | select(.databaseId != 50863263203 and .status == \"completed\") | .databaseId] | .[]")"
+            for id in $ids; do
+              if gh run download "$id" --repo "$GITHUB_REPOSITORY" --name daily-benchmark --dir previous-benchmark; then
+                echo "previous run $id"
+                exit 0
+              fi
+            done
+            echo "no previous daily-benchmark artifact"
+            exit 0
+          ) | tee replay.log
+          grep -Fx 'previous run 50659677648' replay.log
+          test -s previous-benchmark/daily-benchmark.json
+          jq -e '(.runId | tostring) == "50659677648"' previous-benchmark/daily-benchmark.json
+          gh run view 50659677648 --repo ThinkFlowLab/OpenDirector --json databaseId,event,headBranch,headSha,status
+          echo "Verified actual scheduled baseline #57 report, not manual #58"
