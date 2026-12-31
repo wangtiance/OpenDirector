@@ -1,0 +1,51 @@
+$ /tmp/od-dev-venv/bin/python -m opendirector.cli --url http://127.0.0.1:18092 --project 7c8525aa-14d0-4557-957c-0aca12ec8ec6 --session b3d60104-aa8f-45bb-85c0-0a838b1ac679 --operation-id 180e8452-0a65-4a14-9601-7c1df59cf867 video capture-frame --source-item-id 0f728e42-b8bb-4ed5-b922-136df41519aa --source {"revision": 1, "fingerprint": "sha256:a056d8d242e8de4fe8b33e2aec1e47a1d36494a3c062c366edc7501004674e4a", "kind": "video", "assetId": "82311028-d1a9-545a-8b43-38d383fba005"} --position-seconds 0.5 --name frame.png --expected-version canvas_item:0f728e42-b8bb-4ed5-b922-136df41519aa:1 --expected-version asset:82311028-d1a9-545a-8b43-38d383fba005:1
+{
+  "commandId": "180e8452-0a65-4a14-9601-7c1df59cf867",
+  "projectId": "7c8525aa-14d0-4557-957c-0aca12ec8ec6",
+  "inputFingerprint": "9e039b14a5c529864d823e9ea7377a3a36c6c30e88bc06c0b7ffb3cbfcf86ed8",
+  "status": "applied",
+  "changed": [
+    {
+      "objectType": "asset",
+      "id": "f931244b-5a40-56c2-8c3b-02d94ddb0aa0",
+      "revision": 1
+    },
+    {
+      "objectType": "canvas_item",
+      "id": "e1886a8f-bea0-5a40-9443-ae565a373699",
+      "revision": 1
+    },
+    {
+      "objectType": "editor_document",
+      "id": "98de7f54-7fb3-596e-85ee-7544c0611bb3",
+      "revision": 1
+    }
+  ],
+  "jobIds": [],
+  "issues": [],
+  "eventCursor": 5,
+  "canvasItems": [
+    {
+      "id": "e1886a8f-bea0-5a40-9443-ae565a373699",
+      "kind": "image",
+      "revision": 1,
+      "parentId": null,
+      "position": {
+        "x": 400.0,
+        "y": 0.0
+      },
+      "width": 352.0,
+      "height": 198.0,
+      "visible": true,
+      "coordinateSpace": "canvas"
+    }
+  ],
+  "assetIds": [
+    "f931244b-5a40-56c2-8c3b-02d94ddb0aa0"
+  ],
+  "assetId": "f931244b-5a40-56c2-8c3b-02d94ddb0aa0",
+  "itemIds": [
+    "e1886a8f-bea0-5a40-9443-ae565a373699"
+  ],
+  "itemId": "e1886a8f-bea0-5a40-9443-ae565a373699"
+}
