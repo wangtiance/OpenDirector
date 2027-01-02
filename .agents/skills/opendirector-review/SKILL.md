@@ -66,22 +66,29 @@ merge candidate, use the preliminary review mode in
 [validation](../../../docs/development/validation.md#预审优先试点--review-first-pilot).
 Read the full diff, issue fit, architecture, test design and available evidence
 as below. Treat known static/security or other failures and actionable defects
-as blockers. The explicitly waiting Release aggregate is not a code failure
-and the missing heavy checks are expected at this stage; list them in
-`Not run:`. Do not claim their success.
+as blockers. Decide admission from the current diff, successful static job,
+mergeability and evidence required for the claims already made. A deliberately
+waiting Release aggregate or heavy jobs not yet run are expected here, not
+reasons to withhold. List them in `Not run:`; do not claim success. Do not
+require full CI or a final PASS before issuing PRECHECK PASS.
 
 Submit a structured GitHub Review (not a conversation comment) with one of
 these exact first lines and the **full** current PR head SHA:
 
-- `PRECHECK PASS <full head SHA>` when no actionable problem remains and static checks passed.
-- `PRECHECK WITHHOLD <full head SHA>` when evidence or mergeability is unsettled.
-- `PRECHECK REQUEST CHANGES <full head SHA>` when there is an actionable finding.
+- `PRECHECK PASS <full head SHA>` when static passed and the scoped review has no actionable blockers.
+- `PRECHECK WITHHOLD <full head SHA>` when necessary evidence cannot be verified, the head moved, or mergeability is unsettled. State what would unblock it.
+- `PRECHECK REQUEST CHANGES <full head SHA>` for a concrete defect or missing required regression coverage.
 
 A PRECHECK PASS only admits full tests; it is not the final PASS, GitHub
-approval, or authority to merge. Report the advisory score and evidence
-limitations below the first line. Recheck head and static evidence before
-posting. If the head changes, the precheck is stale. The existing final
+approval, or authority to merge. Report findings and evidence limitations
+below the first line, not a numeric score. Recheck head and static evidence
+before posting. If the head changes, the precheck is stale. The existing final
 review process still applies after full CI during the pilot.
+
+Example first lines (replace the placeholder with the full current SHA):
+`PRECHECK PASS <full head SHA>` admits tests even if heavy Release jobs have
+not run. `PRECHECK WITHHOLD <full head SHA>` is for an unresolved conflict or
+unverifiable required evidence, not merely waiting for heavy CI.
 
 ## Establish the tip
 
@@ -147,7 +154,12 @@ checklist items the diff can violate (one concern, a failing-before test
 for a behavior change, docs updated with the contract, no invented
 provider evidence, no credentials in the diff).
 
-## CI honesty
+## CI honesty for final review
+
+The final verdict below is separate from preliminary admission. For an
+eligible review-first PR, use the preliminary rules above until heavy CI has
+been admitted. Never use missing, deliberately unrun heavy checks alone as
+a preliminary WITHHOLD reason.
 
 Required CI is the **Release checks** workflow
 (`.github/workflows/ci.yml`, reusable job in
@@ -246,7 +258,13 @@ Issue bodies published by `feat-issue` or `bug-issue` are Chinese by
 default. Do not treat that issue text as a PR-language defect. Product
 copy still needs both `zh-CN` and `en-US` in the same change.
 
-## Choose one verdict
+## Choose one final verdict
+
+Apply this section after full CI, or for ordinary PRs not using the pilot.
+It must not gate a review-first preliminary verdict on full CI. If asked only
+for reference feedback, post a non-voting COMMENT without a score; do not
+represent it as a preliminary or final vote. Formal reviews must choose one
+explicit verdict for the applicable phase.
 
 - **PASS** — the tip matches the linked issue; no actionable defect for
   the scoped risk; Release checks and other required statuses are green
@@ -268,7 +286,8 @@ fine while CI is unsettled.
 
 ## Advisory score
 
-Score on request. Base the score on the pinned diff and evidence. Choose
+For a separate, explicitly requested unpublished-candidate qualification, score on request.
+Do not attach numeric scores to reference comments or formal PR verdicts. Base the score on the pinned diff and evidence. Choose
 the review verdict independently using the criteria above.
 
 | Dimension | Weight | What to assess |
@@ -315,10 +334,11 @@ remaining action when there is one.
 
 ## Output
 
-English. Short enough to post in the room or chat. First line is the
-verdict, the tip short SHA (at least 7 hex digits), and the `Fixes` /
-`Refs` numbers. Then findings, then `Ran:` and `Not run:`. If requested,
-append the advisory score after the test record. On PASS, the last line
+English. Short enough to post in the room or chat. For preliminary GitHub
+Reviews, use the exact full-SHA first line specified above. For final reviews,
+the first line is the verdict, tip short SHA (at least 7 hex digits), and
+`Fixes` / `Refs` numbers. Then findings, then `Ran:` and `Not run:`. Only for a separate unpublished-candidate qualification, append the requested
+advisory score after the test record. Do not score formal verdicts or comments. On PASS, the last line
 names the Coordinator. Use "no actionable findings" only on PASS.
 
 ```text

@@ -863,6 +863,17 @@ test("Assistant Failure — translates a stored failure code in the language sho
     assert.match(chinese, /清理已归档对话/);
     assert.notEqual(chinese, english);
   }
+  {
+    const message = { error: "运行时系统说明与预留空间已达到请求预算上限。", errorCode: "context_budget_overhead_exceeded" };
+    const chinese = inLocale("zh-CN", () => assistantFailureText(message, tNow));
+    const english = inLocale("en-US", () => assistantFailureText(message, tNow));
+    assert.equal(chinese, inLocale("zh-CN", () => tNow("assistant.failure.budgetOverhead")));
+    assert.equal(english, inLocale("en-US", () => tNow("assistant.failure.budgetOverhead")));
+    assert.match(english, /Increase the request budget/);
+    assert.doesNotMatch(english, /Shorten the current message/);
+    assert.match(chinese, /提高请求预算/);
+    assert.doesNotMatch(chinese, /精简当前消息/);
+  }
   // translates the pi compaction failure in the language shown now
   {
     const message = { error: "Pi 自动压缩上下文连续失败，本轮已停止。", errorCode: "pi_compaction_failed" };

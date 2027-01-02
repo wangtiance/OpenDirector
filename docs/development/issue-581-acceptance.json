@@ -1,0 +1,493 @@
+{
+  "inputs": {
+    "assets": {},
+    "budgets": [
+      15000,
+      4000,
+      3500,
+      2800
+    ],
+    "conversationId": "00000000-0000-4000-8000-000000000581",
+    "historyDigest": "sha256:f377616dc175a139be775bc8ae72e7d9e140747f9716d88ac14ed25b13c4a42c",
+    "historyTurns": 200,
+    "preferences": {
+      "agent": "model-a"
+    },
+    "runtime": "deepseek",
+    "runtimeInstructionsBytes": 5413,
+    "snapshot": {
+      "eventCursor": 7,
+      "generationSpecs": [],
+      "jobs": []
+    }
+  },
+  "scenario": "issue-581-context-selector-acceptance",
+  "scenarios": {
+    "budget-15000": {
+      "budget": 15000,
+      "bytes": 5488,
+      "degradation": [],
+      "layerOrder": [
+        "system",
+        "current",
+        "state",
+        "recent",
+        "summary",
+        "references"
+      ],
+      "layers": {
+        "current": {
+          "bytes": 356,
+          "ratio": 0.032718,
+          "share": 0.032718,
+          "tokens": 89
+        },
+        "recent": {
+          "bytes": 3192,
+          "ratio": 0.293355,
+          "share": 0.293355,
+          "tokens": 798
+        },
+        "references": {
+          "bytes": 0,
+          "ratio": 0.0,
+          "share": 0.0,
+          "tokens": 0
+        },
+        "state": {
+          "bytes": 0,
+          "ratio": 0.0,
+          "share": 0.0,
+          "tokens": 0
+        },
+        "summary": {
+          "bytes": 1920,
+          "ratio": 0.176454,
+          "share": 0.176454,
+          "tokens": 480
+        },
+        "system": {
+          "bytes": 5413,
+          "ratio": 0.497473,
+          "share": 0.497473,
+          "tokens": 1353
+        }
+      },
+      "limit": 20413,
+      "messageBudget": 15000,
+      "messages": [
+        {
+          "bytes": 1820,
+          "digest": "sha256:593206b4164797917fec5fbe90152e02393c8f5bcbd56773a92b678b43c8d4c2",
+          "role": "system"
+        },
+        {
+          "bytes": 26,
+          "digest": "sha256:e58311560768fca85ebbca014020028b40a2adc400ec18adde9f9d8131f72571",
+          "role": "user"
+        },
+        {
+          "bytes": 8,
+          "digest": "sha256:60b5584bda850c3833f028229121e02a4d9d7dcb16b81da722c203a09641c4e0",
+          "role": "assistant"
+        },
+        {
+          "bytes": 26,
+          "digest": "sha256:4bc1e012ccfd3602750401bdfcfdc116144b719c5a8d05abd63e5e11a3ab7810",
+          "role": "user"
+        },
+        {
+          "bytes": 288,
+          "digest": "sha256:90e4a7ab8440d10a673f69b7e8a1687d6b618621c3ab5c0a7a958c9f23e5cafb",
+          "role": "assistant"
+        },
+        {
+          "bytes": 26,
+          "digest": "sha256:cc798b3ef0a9fad3049e5bf7839e5eb4909dbf80b694b3f430eb8cf3c8e8a389",
+          "role": "user"
+        },
+        {
+          "bytes": 284,
+          "digest": "sha256:47e657ea8178318be50f299bc806d35e0b7a8dc72aaef743968e9c6184837ee7",
+          "role": "assistant"
+        },
+        {
+          "bytes": 26,
+          "digest": "sha256:c8f19bf39179c252ceb0317385243d052605c9165f83929cf9be606af0c3bd3c",
+          "role": "user"
+        },
+        {
+          "bytes": 2209,
+          "digest": "sha256:be277ba57dd4317fef824808902f0171009df4f89110831d5cf6483ffa55cdc2",
+          "role": "assistant"
+        },
+        {
+          "bytes": 319,
+          "digest": "sha256:fb70f9cf7423e86f77828edfbed2805d4d402faf2ade8d1a029b85f06d60bb01",
+          "role": "user"
+        }
+      ],
+      "messagesDigest": "sha256:a0f186c06301f5b9e67ca76d4d4375aebbcef4e5007749aba73dd1f8af7708d1",
+      "omittedTurns": 196,
+      "rebuild": false,
+      "reserve": 0,
+      "retainedTurns": 4,
+      "retainedUserIds": [
+        "user-196",
+        "user-197",
+        "user-198",
+        "user-199"
+      ],
+      "strategy": "summary",
+      "summaryDigest": "sha256:f91b32b39e84736df47172ef6a611753b1a9e0109f845873897d26499a9fb13b",
+      "summaryRef": {
+        "id": "22fcd8cf-d97a-5aa5-9972-2e889de338bf",
+        "throughTurnId": "user-195",
+        "turnCount": 196
+      },
+      "summaryTurns": 196,
+      "systemBytes": 5413,
+      "tokensEstimate": 1372,
+      "totalBytes": 10901,
+      "withinBudget": true
+    },
+    "budget-2800": {
+      "budget": 2800,
+      "bytes": 1953,
+      "degradation": [
+        "folded_tools",
+        "shrunk_recent",
+        "compressed_summary"
+      ],
+      "layerOrder": [
+        "system",
+        "current",
+        "state",
+        "recent",
+        "summary",
+        "references"
+      ],
+      "layers": {
+        "current": {
+          "bytes": 356,
+          "ratio": 0.048356,
+          "share": 0.048356,
+          "tokens": 89
+        },
+        "recent": {
+          "bytes": 0,
+          "ratio": 0.0,
+          "share": 0.0,
+          "tokens": 0
+        },
+        "references": {
+          "bytes": 0,
+          "ratio": 0.0,
+          "share": 0.0,
+          "tokens": 0
+        },
+        "state": {
+          "bytes": 0,
+          "ratio": 0.0,
+          "share": 0.0,
+          "tokens": 0
+        },
+        "summary": {
+          "bytes": 1593,
+          "ratio": 0.216381,
+          "share": 0.216381,
+          "tokens": 398
+        },
+        "system": {
+          "bytes": 5413,
+          "ratio": 0.735262,
+          "share": 0.735262,
+          "tokens": 1353
+        }
+      },
+      "limit": 8213,
+      "messageBudget": 2800,
+      "messages": [
+        {
+          "bytes": 1519,
+          "digest": "sha256:be83f83b45e86d8c4d36c477c5b622434e7e896b5c269da259fca30b6eb6eb97",
+          "role": "system"
+        },
+        {
+          "bytes": 319,
+          "digest": "sha256:fb70f9cf7423e86f77828edfbed2805d4d402faf2ade8d1a029b85f06d60bb01",
+          "role": "user"
+        }
+      ],
+      "messagesDigest": "sha256:c56af2822363428b136042d54ab5e7c8a795cef437182824bd2010deadf35192",
+      "omittedTurns": 200,
+      "rebuild": true,
+      "reserve": 0,
+      "retainedTurns": 0,
+      "retainedUserIds": [],
+      "strategy": "compressed_summary",
+      "summaryDigest": "sha256:7099fe5f20c458603bacb4d694752c954f25097aed0fed299ce4a5e32f0e0498",
+      "summaryRef": {
+        "id": "dc1274f4-f3b7-54cc-ad4a-d97166630336",
+        "throughTurnId": "user-199",
+        "turnCount": 200
+      },
+      "summaryTurns": 200,
+      "systemBytes": 5413,
+      "tokensEstimate": 488,
+      "totalBytes": 7366,
+      "withinBudget": true
+    },
+    "budget-3500": {
+      "budget": 3500,
+      "bytes": 3429,
+      "degradation": [
+        "folded_tools",
+        "shrunk_recent"
+      ],
+      "layerOrder": [
+        "system",
+        "current",
+        "state",
+        "recent",
+        "summary",
+        "references"
+      ],
+      "layers": {
+        "current": {
+          "bytes": 356,
+          "ratio": 0.040335,
+          "share": 0.040335,
+          "tokens": 89
+        },
+        "recent": {
+          "bytes": 1143,
+          "ratio": 0.129504,
+          "share": 0.129504,
+          "tokens": 285
+        },
+        "references": {
+          "bytes": 0,
+          "ratio": 0.0,
+          "share": 0.0,
+          "tokens": 0
+        },
+        "state": {
+          "bytes": 0,
+          "ratio": 0.0,
+          "share": 0.0,
+          "tokens": 0
+        },
+        "summary": {
+          "bytes": 1914,
+          "ratio": 0.216859,
+          "share": 0.216859,
+          "tokens": 478
+        },
+        "system": {
+          "bytes": 5413,
+          "ratio": 0.613302,
+          "share": 0.613302,
+          "tokens": 1353
+        }
+      },
+      "limit": 8913,
+      "messageBudget": 3500,
+      "messages": [
+        {
+          "bytes": 1814,
+          "digest": "sha256:134527f249bdcda74814fa516f1351b3f6863d5de456be73e58e4f27efc2c706",
+          "role": "system"
+        },
+        {
+          "bytes": 26,
+          "digest": "sha256:4bc1e012ccfd3602750401bdfcfdc116144b719c5a8d05abd63e5e11a3ab7810",
+          "role": "user"
+        },
+        {
+          "bytes": 288,
+          "digest": "sha256:90e4a7ab8440d10a673f69b7e8a1687d6b618621c3ab5c0a7a958c9f23e5cafb",
+          "role": "assistant"
+        },
+        {
+          "bytes": 26,
+          "digest": "sha256:cc798b3ef0a9fad3049e5bf7839e5eb4909dbf80b694b3f430eb8cf3c8e8a389",
+          "role": "user"
+        },
+        {
+          "bytes": 284,
+          "digest": "sha256:47e657ea8178318be50f299bc806d35e0b7a8dc72aaef743968e9c6184837ee7",
+          "role": "assistant"
+        },
+        {
+          "bytes": 26,
+          "digest": "sha256:c8f19bf39179c252ceb0317385243d052605c9165f83929cf9be606af0c3bd3c",
+          "role": "user"
+        },
+        {
+          "bytes": 286,
+          "digest": "sha256:6e5305cddf000f531a482d277b5bf5997f11c5d991a35adf32469cef51d00549",
+          "role": "assistant"
+        },
+        {
+          "bytes": 319,
+          "digest": "sha256:fb70f9cf7423e86f77828edfbed2805d4d402faf2ade8d1a029b85f06d60bb01",
+          "role": "user"
+        }
+      ],
+      "messagesDigest": "sha256:9b6f66e774c1cfe5628876b453a8029f0842fb8cd51d0ab41137d3469ef1628f",
+      "omittedTurns": 197,
+      "rebuild": true,
+      "reserve": 0,
+      "retainedTurns": 3,
+      "retainedUserIds": [
+        "user-197",
+        "user-198",
+        "user-199"
+      ],
+      "strategy": "shrunk_recent",
+      "summaryDigest": "sha256:6cb0c83ec03b70204306683eb7bc002eb6e9815500bcd9100d4f1604e9ece504",
+      "summaryRef": {
+        "id": "273f8685-978d-5d9c-8326-c86ea6345875",
+        "throughTurnId": "user-196",
+        "turnCount": 197
+      },
+      "summaryTurns": 197,
+      "systemBytes": 5413,
+      "tokensEstimate": 857,
+      "totalBytes": 8842,
+      "withinBudget": true
+    },
+    "budget-4000": {
+      "budget": 4000,
+      "bytes": 3540,
+      "degradation": [
+        "folded_tools"
+      ],
+      "layerOrder": [
+        "system",
+        "current",
+        "state",
+        "recent",
+        "summary",
+        "references"
+      ],
+      "layers": {
+        "current": {
+          "bytes": 356,
+          "ratio": 0.039852,
+          "share": 0.039852,
+          "tokens": 89
+        },
+        "recent": {
+          "bytes": 1244,
+          "ratio": 0.139259,
+          "share": 0.139259,
+          "tokens": 311
+        },
+        "references": {
+          "bytes": 0,
+          "ratio": 0.0,
+          "share": 0.0,
+          "tokens": 0
+        },
+        "state": {
+          "bytes": 0,
+          "ratio": 0.0,
+          "share": 0.0,
+          "tokens": 0
+        },
+        "summary": {
+          "bytes": 1920,
+          "ratio": 0.214933,
+          "share": 0.214933,
+          "tokens": 480
+        },
+        "system": {
+          "bytes": 5413,
+          "ratio": 0.605955,
+          "share": 0.605955,
+          "tokens": 1353
+        }
+      },
+      "limit": 9413,
+      "messageBudget": 4000,
+      "messages": [
+        {
+          "bytes": 1820,
+          "digest": "sha256:593206b4164797917fec5fbe90152e02393c8f5bcbd56773a92b678b43c8d4c2",
+          "role": "system"
+        },
+        {
+          "bytes": 26,
+          "digest": "sha256:e58311560768fca85ebbca014020028b40a2adc400ec18adde9f9d8131f72571",
+          "role": "user"
+        },
+        {
+          "bytes": 8,
+          "digest": "sha256:60b5584bda850c3833f028229121e02a4d9d7dcb16b81da722c203a09641c4e0",
+          "role": "assistant"
+        },
+        {
+          "bytes": 26,
+          "digest": "sha256:4bc1e012ccfd3602750401bdfcfdc116144b719c5a8d05abd63e5e11a3ab7810",
+          "role": "user"
+        },
+        {
+          "bytes": 288,
+          "digest": "sha256:90e4a7ab8440d10a673f69b7e8a1687d6b618621c3ab5c0a7a958c9f23e5cafb",
+          "role": "assistant"
+        },
+        {
+          "bytes": 26,
+          "digest": "sha256:cc798b3ef0a9fad3049e5bf7839e5eb4909dbf80b694b3f430eb8cf3c8e8a389",
+          "role": "user"
+        },
+        {
+          "bytes": 284,
+          "digest": "sha256:47e657ea8178318be50f299bc806d35e0b7a8dc72aaef743968e9c6184837ee7",
+          "role": "assistant"
+        },
+        {
+          "bytes": 26,
+          "digest": "sha256:c8f19bf39179c252ceb0317385243d052605c9165f83929cf9be606af0c3bd3c",
+          "role": "user"
+        },
+        {
+          "bytes": 286,
+          "digest": "sha256:6e5305cddf000f531a482d277b5bf5997f11c5d991a35adf32469cef51d00549",
+          "role": "assistant"
+        },
+        {
+          "bytes": 319,
+          "digest": "sha256:fb70f9cf7423e86f77828edfbed2805d4d402faf2ade8d1a029b85f06d60bb01",
+          "role": "user"
+        }
+      ],
+      "messagesDigest": "sha256:0041d19dc9fd6a98dab490d33d11d83f537907b3cc46a98a057a00db75e03333",
+      "omittedTurns": 196,
+      "rebuild": true,
+      "reserve": 0,
+      "retainedTurns": 4,
+      "retainedUserIds": [
+        "user-196",
+        "user-197",
+        "user-198",
+        "user-199"
+      ],
+      "strategy": "folded_tools",
+      "summaryDigest": "sha256:f91b32b39e84736df47172ef6a611753b1a9e0109f845873897d26499a9fb13b",
+      "summaryRef": {
+        "id": "22fcd8cf-d97a-5aa5-9972-2e889de338bf",
+        "throughTurnId": "user-195",
+        "turnCount": 196
+      },
+      "summaryTurns": 196,
+      "systemBytes": 5413,
+      "tokensEstimate": 885,
+      "totalBytes": 8953,
+      "withinBudget": true
+    }
+  },
+  "schemaVersion": 1
+}

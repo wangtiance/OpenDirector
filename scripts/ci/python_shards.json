@@ -88,6 +88,7 @@
       "tests/python/agent/test_agent_timing.py",
       "tests/python/agent/test_agent_work_retention.py",
       "tests/python/agent/test_assistant_conversations.py",
+      "tests/python/agent/test_context_selector.py",
       "tests/python/agent/test_conv_lock_and_decisions.py",
       "tests/python/agent/test_deepseek_engine.py",
       "tests/python/agent/test_deepseek_runtime.py",

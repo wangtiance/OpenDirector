@@ -37,6 +37,7 @@ ENGLISH_BY_CODE = {
     'canvas_archive_cancelled': 'The archive operation was cancelled.',
     'canvas_archive_space': 'Not enough disk space to complete the archive operation.',
     "context_budget_exceeded": "This turn's context is over the request budget. Shorten the current message or remove some attachments or references; alternatively, start a new conversation or clear archived conversations, then retry.",
+    "context_budget_overhead_exceeded": "Runtime instructions and reserved context already use the request budget. Increase the request budget (OPENDIRECTOR_CONTEXT_BUDGET_BYTES), then retry.",
     "canvas_position_space_required": "Specify canvas or parent positionSpace when creating an item inside a group.",
     "h3_timeline_guides_single_model": "Configure native timeline guides for one FastH3 model at a time.",
     "h3_timeline_guides_mixed": "Use either generated-video guides or standalone keyframes for this segment.",

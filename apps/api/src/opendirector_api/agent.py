@@ -24,11 +24,12 @@ from opendirector.agent import attachments as agent_attachments
 from opendirector.agent import capabilities as agent_capabilities
 from opendirector.agent import memory as agent_memory
 from opendirector.agent import native, timing as agent_timing
-from opendirector.agent.budget import ContextBudgetError, fit_context
+from opendirector.agent.budget import ContextBudgetError
+from opendirector.agent.context_selector import DEFAULT_RECENT_TURNS, select_context
 from opendirector.agent.conversations import DRAFT_DEFAULTS, ConversationIndex, conversation_summary, reused_ids, superseded_turn_ids
 from opendirector.agent.catalog import model_choices
 from opendirector.agent.canvas_links import resolve_canvas_link, with_canvas_links
-from opendirector.agent.context import RunContext, RuntimeId
+from opendirector.agent.context import RunContext, RuntimeId, session_fingerprints
 from opendirector.agent.decisions import (
     DecisionAnswerSubmit,
     DecisionInvalidated,
@@ -36,8 +37,6 @@ from opendirector.agent.decisions import (
     InteractionMode,
     PlanAdjustInput,
     PlanConfirmInput,
-    build_continuation_prompt_block,
-    build_execution_prompt_block,
 )
 from opendirector.domain.creation.chat import ChatCanvasLink
 from opendirector.agent.references import TurnReference, resolve_turn_references
@@ -45,6 +44,7 @@ from opendirector.agent.citations import referenced_sources, with_trace_sources
 from opendirector.agent.runtime import AgentRuntimes, runtime_available, configured_runtimes, runtime_spec, runtime_catalog_cached, runtime_status
 from opendirector.agent.skills import skills
 from opendirector.agent.skill_resources import present as present_skills
+from opendirector.application.creation.creation_canvas import asset_ref
 from opendirector.application.providers.model_availability import requests_for
 from opendirector.domain.creation.base import agent_call_command_id, agent_command_id
 from opendirector.domain.projects import ProjectError
@@ -66,7 +66,7 @@ def _streaming_reply(reply_id: str, message: dict, messages: list[dict]) -> dict
     for previous in messages:
         if previous.get('role') == 'assistant' and previous.get('status') == 'streaming':
             previous['status'] = 'interrupted'
-    reply = {'id': reply_id, 'role': 'assistant', 'text': '', 'status': 'streaming', 'startedAt': _utc_now(),
+    reply = {'id': reply_id, 'role': 'assistant', 'author': 'assistant', 'text': '', 'status': 'streaming', 'startedAt': _utc_now(),
              **{key: message[key] for key in ('model', 'modelIsCliDefault', 'runtime') if key in message}}
     if message.get('runtime') == 'default' and native.bundled_engine() == 'pi':
         reply['traceEngine'] = 'pi'
@@ -127,10 +127,10 @@ def active_messages(messages):
     """Messages of the surviving attempt, in order.
 
     A revised turn keeps the replaced request and its reply in history for
-    traceability, but neither may reach the next attempt's context. The reply id
-    repeats the rule used when a turn is accepted.
+    traceability, but neither may reach the next attempt's context. Queued and
+    cancelled messages are not part of the window either.
     """
-    messages = [message for message in messages if message.get('status') != 'cancelled']
+    messages = [message for message in messages if message.get('status') not in {'cancelled', 'queued'}]
     gone = superseded_turn_ids(messages)
     reply_ids = {str(uuid5(UUID(turn_id), 'assistant')) for turn_id in gone}
     return [message for message in messages
@@ -511,6 +511,19 @@ class Conversations:
                         self._live.add(started_reply_id)
             result = public_conversation(value)
         return with_trace_sources(result, directory)
+
+    def summary_blocks(self, project_id: UUID, conversation_id: UUID, client_id: str | None = None) -> list[dict]:
+        with self._conv_scope(project_id) as (directory, _):
+            index = self.index(directory, project_id, client_id)
+            return index.summary_blocks(conversation_id)
+
+    def append_summary(self, project_id: UUID, conversation_id: UUID, summary: dict,
+                       client_id: str | None = None) -> dict:
+        with self._conv_scope(project_id) as (directory, _):
+            index = self.index(directory, project_id, client_id)
+            with self._lease_write_guard(project_id, directory, None):
+                index.append_summary(conversation_id, summary)
+        return summary
 
     def record_memory(self, project_id: UUID, request: MemoryRequest,
                       cancel=None, deadline: float | None = None) -> dict | None:
@@ -1055,88 +1068,6 @@ class Chain:
     retried_turn: UUID | None = None
 
 
-def _build_context_messages(
-    directory: Path,
-    messages: list[dict],
-    assets: dict,
-    preferences: dict,
-    decisions_by_message: dict[str, dict],
-    *,
-    current_segment: dict | None = None,
-    reference_message: dict,
-) -> list[dict]:
-    context: list[dict] = []
-    task = current_segment['task'] if current_segment else None
-    original_request = refinement_request = None
-    current_sources = ''
-    for message in messages:
-        if message['role'] == 'user':
-            text = message['text'] or '(empty reply)'
-            sources = ''
-            bound = [TurnReference.model_validate(ref).observation() for ref in message.get('turnReferences', [])]
-            if bound:
-                sources += '\nProject references in chat order: ' + json.dumps(bound, ensure_ascii=False)
-            references = []
-            for attachment in message.get('assets', []):
-                asset = assets.get(attachment['id'])
-                if asset is not None:
-                    references.append({
-                        'id': str(asset.id),
-                        'name': attachment['name'],
-                        'kind': asset.kind,
-                        'path': str((directory / asset.path).resolve()),
-                        'metadata': asset.metadata.model_dump(mode='json', exclude_none=True),
-                    })
-            if references:
-                sources += '\nReferenced project assets: ' + json.dumps(references, ensure_ascii=False)
-                sources += '\nThese are asset references, not visual observations. Inspect media with available tools before describing its contents.'
-            context.append({'role': 'user', 'content': text + sources})
-            if message is reference_message:
-                current_sources = sources
-            if task and message['id'] == task['taskId']:
-                original_request = text
-            elif task and message['id'] == task.get('latestTurnId'):
-                refinement_request = text
-        elif message['role'] == 'assistant':
-            content = message.get('text') or '(empty reply)'
-            decision = decisions_by_message.get(message['id'])
-            if decision is not None:
-                content += '\nAsked user decision (' + decision['requestId'] + '): ' + json.dumps(
-                    decision.get('questions', []), ensure_ascii=False
-                )
-            context.append({'role': 'assistant', 'content': content})
-            if decision is not None and decision['status'] == 'completed':
-                context.append({
-                    'role': 'user',
-                    'content': 'Previous answers to decision (' + decision['requestId'] + '): ' + json.dumps(
-                        decision['answers'], ensure_ascii=False
-                    ),
-                })
-
-    if current_segment is not None:
-        block = (
-            build_continuation_prompt_block(task, current_segment['decision'])
-            if current_segment['kind'] == 'continuation' else build_execution_prompt_block(task)
-        )
-        if original_request:
-            block += '\n\nOriginal request for this task:\n' + original_request
-        if refinement_request:
-            block += '\n\nLatest user refinement request for this decision:\n' + refinement_request
-        context.append({'role': 'user', 'content': block})
-
-    if current_sources and (current_segment or reference_message is not messages[-1]):
-        context[-1]['content'] += '\n\nCurrent task inputs:' + current_sources
-
-    if preferences and context and context[-1]['role'] == 'user':
-        context[-1]['content'] += '\nUser model preferences for this turn: ' + json.dumps(preferences, ensure_ascii=False)
-        context[-1]['content'] += (
-            '\nUse these models for new generation unless the user explicitly requests another. '
-            'If unavailable or unsuitable, explain and ask before substituting. '
-            'Keep existing nodes on their configured models unless the user requests a change.'
-        )
-    return context
-
-
 def _live_reply(projects, project_id, value, active_turn_id):
     if active_turn_id is not None:
         return str(uuid5(active_turn_id, 'assistant'))
@@ -1664,7 +1595,8 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
             'snapshot': snapshot,
         }
 
-    async def prepare(project_id: UUID, value: Turn, session: str, accept_language: str | None) -> dict:
+    async def prepare(project_id: UUID, value: Turn, session: str, accept_language: str | None,
+                      client_id: str | None = None) -> dict:
         """Validate a submitted turn and resolve everything it needs to run.
 
         Validation happens while the user is still at the keyboard: a message
@@ -1694,6 +1626,7 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
             'message': {
                 'id': str(value.id),
                 'role': 'user',
+                'author': client_id or 'default',
                 'text': value.text,
                 'content': value.content,
                 'assets': [
@@ -1703,6 +1636,9 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                         'type': asset.metadata.mimeType,
                         'size': asset.metadata.size,
                         'fingerprint': asset.fingerprint,
+                        'revision': asset.revision,
+                        'kind': asset.kind,
+                        'assetRef': asset_ref(asset).model_dump(mode='json'),
                     }
                     for asset in (assets[key] for key in attachment_ids)
                 ],
@@ -1776,6 +1712,7 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
         attachment_plan = None
         observation_audit: list[dict] = []
         memory_context = None
+        summary_ref: dict | None = None
         turn_started = time.monotonic()
         renewal: asyncio.Task | None = None
         stop_renewal = threading.Event()
@@ -1914,15 +1851,6 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
             preferences = plan['preferences']
             if automatic_image_selection and 'image' in preferences:
                 preferences['image']['automatic'] = True
-            context = _build_context_messages(
-                plan['directory'],
-                history,
-                assets,
-                preferences,
-                decisions_by_message,
-                current_segment=segment_meta,
-                reference_message=reference_message,
-            )
             def select_attachments() -> agent_attachments.AttachmentPlan:
                 media_reader = None
 
@@ -1976,17 +1904,43 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                 memory_prefix = memory_context.prefix
                 memory_reserve = memory_context.reserve
                 memory_version_candidate = memory_context.version
+            prior_summaries = []
+            historical_turns = sum(1 for item in history[:-1] if item.get('role') == 'user')
+            if historical_turns > DEFAULT_RECENT_TURNS or any(item.get('summaryRef') for item in history[:-1]):
+                try:
+                    prior_summaries = await asyncio.to_thread(
+                        conversations.summary_blocks, project_id, chain.conversation_id)
+                except Exception:
+                    logger.exception(f'agent.summary.read.failed project_id={project_id} turn_id={turn_id}')
             while True:
                 try:
-                    context, budget_stats = fit_context(
-                        context,
+                    selection = select_context(
+                        history, snapshot=snapshot, assets=assets, directory=plan['directory'],
+                        preferences=preferences, runtime=message['runtime'],
                         reserve=memory_reserve + attachment_plan.wire_reserve(),
+                        prior_summaries=prior_summaries,
+                        conversation_id=chain.conversation_id,
+                        decisions_by_message=decisions_by_message,
+                        current_segment=segment_meta,
+                        reference_message=reference_message,
                     )
+                    context, budget_stats = selection.messages, selection.stats
                     break
                 except ContextBudgetError as failure:
                     budget_stats = failure.stats
                     if attachment_plan.drop_last_for_budget() is None:
                         raise
+            context_fingerprint = selection.context_fingerprint
+            summary_ref = selection.summary_ref
+            session_fingerprint, resume_fingerprint = session_fingerprints(
+                history, chain.conversation_id, segment=segment_meta is not None)
+            if selection.summary_changed and selection.summary and chain.conversation_id:
+                try:
+                    await asyncio.to_thread(
+                        conversations.append_summary, project_id, chain.conversation_id, selection.summary)
+                except Exception:
+                    logger.exception(f'agent.summary.write.failed project_id={project_id} turn_id={turn_id}')
+                    summary_ref = None
             if memory_prefix:
                 context[-1]['content'] = memory_prefix + agent_memory.MEMORY_SEPARATOR + (context[-1].get('content') or '')
                 memory_injected_version = memory_version_candidate
@@ -2024,6 +1978,11 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                 conversation_id=chain.conversation_id,
                 config_fingerprint=config_fingerprint_value,
                 memory_fingerprint=memory_fingerprint,
+                context_fingerprint=context_fingerprint,
+                session_fingerprint=session_fingerprint,
+                resume_fingerprint=resume_fingerprint,
+                context_summary=selection.summary_message,
+                context_state=selection.state_message,
                 image_capability=image_capability,
                 image_attachments=tuple(attachment_plan.selected),
                 observation_audit=observation_audit,
@@ -2036,7 +1995,7 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                 task_stage=effective_stage,
                 current_plan=current_plan,
                 rebuild_native_context=bool(
-                    budget_stats.get('omittedTurns') or (non_queued and non_queued[-1]['id'] != reply_id)
+                    selection.rebuild or (non_queued and non_queued[-1]['id'] != reply_id)
                 ),
                 on_dispatched=mark_dispatched if check_dispatch else None,
             )
@@ -2119,7 +2078,8 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                 except Exception:
                     logger.exception('agent.canvas_links.failed')
                 saved = await asyncio.to_thread(conversations.update, project_id, finish={
-                    'id': str(uuid5(turn_id, 'assistant')), 'role': 'assistant', 'text': text, 'status': status,
+                    'id': str(uuid5(turn_id, 'assistant')), 'role': 'assistant', 'author': 'assistant',
+                    'text': text, 'status': status,
                     'taskId': str(effective_task_id),
                     'turnId': str(turn_id),
                     'model': plan['model'], 'modelIsCliDefault': plan.get('model_is_cli_default', False),
@@ -2129,6 +2089,7 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
                     'sources': list(sources.values()),
                     **({'plan': steps} if steps is not None else {}),
                     **({'canvasLinks': canvas_links} if canvas_links else {}),
+                    **({'summaryRef': summary_ref} if summary_ref else {}),
                     **(error or {})},
                     conversation_id=chain.conversation_id,
                     finish_turn_id=turn_id, edited_documents=edited_documents,
@@ -2709,7 +2670,7 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
         async with admit_turn(project_id, session, value.conversationId) as (cid, ownership):
             if running(project_id, cid):
                 raise ProjectError('当前工程已有回复正在执行。', 409)
-            plan = await prepare(project_id, value, session, accept_language)
+            plan = await prepare(project_id, value, session, accept_language, client_id=client_id)
             run_session = str(uuid4())
             try:
                 plan['start'] = await asyncio.to_thread(conversations.update, project_id, session,
@@ -2738,7 +2699,7 @@ def agent_routes(projects, generation, configs, provider=None, *, active=None, e
         session = str(x_opendirector_session)
         client_id = client_partition(x_opendirector_client_partition)
         async with admit_turn(project_id, session, value.conversationId) as (cid, ownership):
-            plan = await prepare(project_id, value, session, accept_language)
+            plan = await prepare(project_id, value, session, accept_language, client_id=client_id)
             chain = running(project_id, cid)
             if chain is not None and chain.stopped:
                 raise ProjectError('对话正在生成，请稍后重试。', 409)

@@ -397,6 +397,121 @@ def test_summary_blocks_append_without_modifying_messages(tmp_path):
     assert reopened.summary_blocks(cid) == [summary]
 
 
+def test_summary_blocks_append_checkpoints_and_keep_latest_in_memory(tmp_path):
+    pid = uuid4()
+    store = disk_store.ConversationIndex(tmp_path, pid)
+    cid = store.active
+    message = user_message('keep me')
+    store.save({'conversationId': cid, 'messages': [message]})
+    summaries = [{'step': index} for index in range(6)]
+    for summary in summaries:
+        store.append_summary(cid, summary)
+    stream = store._stream_path(cid)
+    blocks = [json.loads(line) for line in stream.read_text(encoding='utf-8').splitlines()]
+    appended = [block['summary'] for block in blocks if block.get('type') == 'summary']
+    assert appended == summaries
+    assert store.summary_blocks(cid) == summaries[-disk_store.SUMMARY_HISTORY_LIMIT:]
+    assert store.get(cid)['messages'] == [message]
+    reopened = disk_store.ConversationIndex(tmp_path, pid)
+    assert reopened.get(cid)['messages'] == [message]
+    assert reopened.summary_blocks(cid) == summaries[-disk_store.SUMMARY_HISTORY_LIMIT:]
+
+
+
+def test_summary_appends_stay_incremental_across_many_checkpoints(tmp_path, monkeypatch):
+    pid = uuid4()
+    store = disk_store.ConversationIndex(tmp_path, pid)
+    cid = store.active
+    messages = []
+    for index in range(100):
+        messages.append(user_message(f'turn {index} ' + 'x' * 80))
+        messages.append({'id': str(uuid5(UUID(messages[-1]['id']), 'assistant')),
+                         'role': 'assistant', 'text': f'reply {index}', 'status': 'complete'})
+    store.save({'conversationId': cid, 'messages': messages})
+    stream = store._stream_path(cid)
+
+    def no_rewrite(path, values):
+        raise AssertionError('stream rewrite')
+
+    monkeypatch.setattr(disk_store, 'write_jsonl', no_rewrite)
+    latencies = []
+    previous = stream.read_bytes()
+    for index in range(40):
+        summary = {'step': index, 'sections': {'Progress': 'p' * 120}}
+        started = time.perf_counter()
+        store.append_summary(cid, summary)
+        latencies.append(time.perf_counter() - started)
+        current = stream.read_bytes()
+        assert current.startswith(previous)
+        assert len(current) > len(previous)
+        appended = json.loads(current[len(previous):].decode('utf-8'))
+        assert appended == {'v': 1, 'type': 'summary', 'summary': summary}
+        previous = current
+    assert statistics.median(latencies) < 0.5
+    assert max(latencies) < 1.0
+    assert store.summary_blocks(cid) == (
+        [{'step': index, 'sections': {'Progress': 'p' * 120}} for index in range(36, 40)])
+    assert len(store.get(cid)['messages']) == 200
+    reopened = disk_store.ConversationIndex(tmp_path, pid)
+    assert reopened.summary_blocks(cid) == store.summary_blocks(cid)
+    assert len(reopened.get(cid)['messages']) == 200
+
+
+def test_asset_reference_projection_tracks_save_changes_and_reopen(tmp_path):
+    from opendirector.agent.conversations import conversation_asset_references
+    pid = uuid4()
+    store = disk_store.ConversationIndex(tmp_path, pid)
+    cid = store.active
+    first_asset, second_asset, third_asset, fourth_asset = (str(uuid4()) for _ in range(4))
+    first = user_message('first')
+    first['assets'] = [{'id': first_asset}]
+    reply = {'id': str(uuid5(UUID(first['id']), 'assistant')), 'role': 'assistant',
+             'text': 'published', 'status': 'complete',
+             'publishedAssets': {'assets': [{'id': second_asset}]}}
+    store.save({'conversationId': cid, 'messages': [first, reply]})
+    assert store.references_file.is_file()
+    expected = {first_asset: {cid}, second_asset: {cid}}
+    assert store.asset_references() == expected
+    assert store.asset_references([second_asset, third_asset]) == {second_asset: {cid}}
+    assert conversation_asset_references(tmp_path, asset_ids=[first_asset]) == {first_asset: {cid}}
+    assert conversation_asset_references(tmp_path, asset_ids=[]) == {}
+
+    third = user_message('third')
+    third['assets'] = [{'id': third_asset}]
+    store.save({'conversationId': cid, 'messages': [first, reply, third]})
+    expected[third_asset] = {cid}
+    assert store.asset_references() == expected
+
+    revised_first = {**first, 'assets': [{'id': fourth_asset}]}
+    store.save({'conversationId': cid, 'messages': [revised_first, reply, third]})
+    expected.pop(first_asset)
+    expected[fourth_asset] = {cid}
+    assert store.asset_references() == expected
+    reopened = disk_store.ConversationIndex(tmp_path, pid)
+    assert reopened.asset_references() == expected
+    assert conversation_asset_references(tmp_path, asset_ids=[fourth_asset]) == {fourth_asset: {cid}}
+    assert conversation_asset_references(tmp_path, asset_ids=[first_asset]) == {}
+
+def test_summary_append_failure_keeps_existing_checkpoints(tmp_path, monkeypatch):
+    pid = uuid4()
+    store = disk_store.ConversationIndex(tmp_path, pid)
+    cid = store.active
+    store.save({'conversationId': cid, 'messages': [user_message('keep me')]})
+    summaries = [{'step': index} for index in range(disk_store.SUMMARY_HISTORY_LIMIT)]
+    for summary in summaries:
+        store.append_summary(cid, summary)
+
+    def fail(path, values):
+        raise OSError('disk full')
+
+    monkeypatch.setattr(disk_store, 'append_jsonl', fail)
+    with pytest.raises(OSError):
+        store.append_summary(cid, {'step': disk_store.SUMMARY_HISTORY_LIMIT})
+    assert store.summary_blocks(cid) == summaries
+    reopened = disk_store.ConversationIndex(tmp_path, pid)
+    assert reopened.summary_blocks(cid) == summaries
+
+
 def test_concurrent_queue_appends_keep_each_message_and_sequence(project_env):
     projects, pid, session = project_env
     first, second = Conversations(projects), Conversations(projects)
@@ -1315,3 +1430,370 @@ def test_memory_extraction_waits_for_active_conversation_publication(project_env
     assert not reopened.journal_file.exists()
     assert [message['id'] for message in reopened.get(cid)['messages'] if message['role'] == 'user'] == [
         turn_id, second_turn]
+
+
+
+def test_large_archive_asset_usage_runs_beside_chat_write(project_env, monkeypatch):
+    projects, pid, session = project_env
+    directory, _ = projects._published_manifest(pid)
+    runs = directory / 'agent-runs'
+    runs.mkdir(parents=True, exist_ok=True)
+    asset_ids = [str(uuid4()) for _ in range(81)]
+    root_cid = str(uuid4())
+    root_message = user_message('root')
+    root_message['assets'] = [{'id': asset_ids[0]}]
+    archived = []
+    for index, asset_id in enumerate(asset_ids[1:], start=1):
+        cid = str(uuid4())
+        item = user_message(f'archive {index}')
+        item['assets'] = [{'id': asset_id}]
+        archived.append({'conversationId': cid, 'messages': [item]})
+    (runs / 'conversation.json').write_text(json.dumps({
+        'conversationId': root_cid, 'messages': [root_message],
+        'archivedConversations': archived,
+    }), encoding='utf-8')
+    store = store_for(directory, pid)
+    projection = store.root / 'asset-references.json'
+    assert projection.is_file()
+    stored = json.loads(projection.read_text(encoding='utf-8'))
+    assert len(stored['assets']) == len(asset_ids)
+    assert set(stored['conversations']) == {root_cid, *(
+        item['conversationId'] for item in archived)}
+
+    def no_scan(root):
+        raise AssertionError('archive scan invoked for projected usage')
+
+    monkeypatch.setattr(disk_store, '_scan_asset_references', no_scan)
+    refs = projects.conversation_asset_references(pid, asset_ids=[asset_ids[0], asset_ids[-1]])
+    assert refs == {asset_ids[0]: {root_cid}, asset_ids[-1]: {archived[-1]['conversationId']}}
+
+    chat_asset = str(uuid4())
+    done = threading.Event()
+    reads = []
+
+    def writer():
+        with projects._conv_lock(pid):
+            current = store.get(root_cid)['messages']
+            message = user_message('chat write')
+            message['assets'] = [{'id': chat_asset}]
+            store.save({'conversationId': root_cid, 'messages': [*current, message]})
+        done.set()
+
+    def reader():
+        while not done.is_set():
+            reads.append(projects.conversation_asset_references(
+                pid, asset_ids=[asset_ids[0], chat_asset]))
+        reads.append(projects.conversation_asset_references(
+            pid, asset_ids=[asset_ids[0], chat_asset]))
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        write_future = pool.submit(writer)
+        read_future = pool.submit(reader)
+        write_future.result(timeout=10)
+        read_future.result(timeout=10)
+    assert reads
+    assert all(value[asset_ids[0]] == {root_cid} for value in reads)
+    final = projects.conversation_asset_references(pid, asset_ids=[chat_asset])
+    assert final == {chat_asset: {root_cid}}
+
+
+
+def test_healthy_asset_reference_lookup_reads_projection_once(project_env, monkeypatch):
+    projects, pid, session = project_env
+    directory, _ = projects._published_manifest(pid)
+    store = store_for(directory, pid)
+    cid = store.active
+    asset_id = str(uuid4())
+    message = user_message('projected reference')
+    message['assets'] = [{'id': asset_id}]
+    store.save({'conversationId': cid, 'messages': [message]})
+    reads = []
+    original = disk_store._read_references_file
+
+    def counted(path):
+        reads.append(path)
+        return original(path)
+
+    monkeypatch.setattr(disk_store, '_read_references_file', counted)
+    assert projects.conversation_asset_references(pid, asset_ids=[asset_id]) == {asset_id: {cid}}
+    assert len(reads) == 1
+
+
+def test_missing_asset_reference_projection_rebuilds_once_under_lock(project_env, monkeypatch):
+    projects, pid, session = project_env
+    directory, _ = projects._published_manifest(pid)
+    store = store_for(directory, pid)
+    cid = store.active
+    asset_id = str(uuid4())
+    message = user_message('projected reference')
+    message['assets'] = [{'id': asset_id}]
+    store.save({'conversationId': cid, 'messages': [message]})
+    projection = store.references_file
+    assert projection.is_file()
+    projection.unlink()
+    calls = []
+    original = disk_store._scan_asset_references
+
+    def counted(root):
+        calls.append(root)
+        return original(root)
+
+    monkeypatch.setattr(disk_store, '_scan_asset_references', counted)
+    assert projects.conversation_asset_references(pid, asset_ids=[asset_id]) == {asset_id: {cid}}
+    assert projection.is_file()
+    assert len(calls) == 1
+    assert projects.conversation_asset_references(pid, asset_ids=[asset_id]) == {asset_id: {cid}}
+    assert len(calls) == 1
+
+
+def test_invalid_asset_reference_projection_rebuilds_once_under_lock(project_env, monkeypatch):
+    projects, pid, session = project_env
+    directory, _ = projects._published_manifest(pid)
+    store = store_for(directory, pid)
+    cid = store.active
+    asset_id = str(uuid4())
+    message = user_message('projected reference')
+    message['assets'] = [{'id': asset_id}]
+    store.save({'conversationId': cid, 'messages': [message]})
+    projection = store.references_file
+    projection.write_text('{"version": 1, "assets": ', encoding='utf-8')
+    calls = []
+    original = disk_store._scan_asset_references
+
+    def counted(root):
+        calls.append(root)
+        return original(root)
+
+    monkeypatch.setattr(disk_store, '_scan_asset_references', counted)
+    assert projects.conversation_asset_references(pid, asset_ids=[asset_id]) == {asset_id: {cid}}
+    assert projection.is_file()
+    assert len(calls) == 1
+    assert disk_store._read_references_file(projection) is not None
+    assert projects.conversation_asset_references(pid, asset_ids=[asset_id]) == {asset_id: {cid}}
+    assert len(calls) == 1
+
+
+def test_invalid_asset_reference_projection_repaired_on_save_with_unchanged_refs(project_env, monkeypatch):
+    projects, pid, session = project_env
+    directory, _ = projects._published_manifest(pid)
+    store = store_for(directory, pid)
+    cid = store.active
+    asset_id = str(uuid4())
+    message = user_message('unchanged reference')
+    message['assets'] = [{'id': asset_id}]
+    store.save({'conversationId': cid, 'messages': [message]})
+    projection = store.references_file
+    projection.write_text(json.dumps({'version': 99, 'assets': {}, 'conversations': {}}),
+                          encoding='utf-8')
+    calls = []
+    original = disk_store._scan_asset_references
+
+    def counted(root):
+        calls.append(root)
+        return original(root)
+
+    monkeypatch.setattr(disk_store, '_scan_asset_references', counted)
+    reopened = store_for(directory, pid)
+    reopened.save({'conversationId': cid, 'messages': [message]})
+    assert len(calls) == 1
+    assert disk_store._read_references_file(projection) is not None
+    assert reopened.asset_references([asset_id]) == {asset_id: {cid}}
+    assert len(calls) == 1
+
+
+def test_invalid_asset_reference_projection_lazy_read_then_unchanged_save_repairs(project_env, monkeypatch):
+    projects, pid, session = project_env
+    directory, _ = projects._published_manifest(pid)
+    store = store_for(directory, pid)
+    cid = store.active
+    asset_id = str(uuid4())
+    message = user_message('lazy invalid reference')
+    message['assets'] = [{'id': asset_id}]
+    store.save({'conversationId': cid, 'messages': [message]})
+    projection = store.references_file
+    projection.write_text('not json', encoding='utf-8')
+    calls = []
+    original = disk_store._scan_asset_references
+
+    def counted(root):
+        calls.append(root)
+        return original(root)
+
+    monkeypatch.setattr(disk_store, '_scan_asset_references', counted)
+    reopened = store_for(directory, pid)
+    assert reopened.asset_references([asset_id]) == {asset_id: {cid}}
+    assert len(calls) == 1
+    assert disk_store._read_references_file(projection) is None
+    reopened.save({'conversationId': cid, 'messages': [message]})
+    assert len(calls) == 1
+    assert disk_store._read_references_file(projection) is not None
+    assert store_for(directory, pid).asset_references([asset_id]) == {asset_id: {cid}}
+
+
+def test_missing_asset_reference_projection_loads_lazily_and_publishes_on_save(project_env, monkeypatch):
+    projects, pid, session = project_env
+    directory, _ = projects._published_manifest(pid)
+    store = store_for(directory, pid)
+    cid = store.active
+    asset_id = str(uuid4())
+    message = user_message('live reference')
+    message['assets'] = [{'id': asset_id}]
+    store.save({'conversationId': cid, 'messages': [message]})
+    archived = str(uuid4())
+    archived_store = store_for(directory, pid, client_id='client-b')
+    archived_message = user_message('archived reference')
+    archived_message['assets'] = [{'id': asset_id}]
+    archived_store.save({'conversationId': archived, 'messages': [archived_message]}, activate=True)
+    assert Conversations(projects).delete(pid, UUID(archived), session)['activeId'] == cid
+    assert (store.archive_dir / archived / 'stream.jsonl').is_file()
+    projection = store.references_file
+    projection.unlink()
+    calls = []
+    original = disk_store._scan_asset_references
+
+    def counted(root):
+        calls.append(root)
+        return original(root)
+
+    monkeypatch.setattr(disk_store, '_scan_asset_references', counted)
+    reopened = store_for(directory, pid)
+    assert not calls
+    assert not projection.exists()
+    assert reopened.asset_references([asset_id]) == {asset_id: {cid, archived}}
+    assert not projection.exists()
+    assert len(calls) == 1
+    reopened_again = store_for(directory, pid)
+    assert len(calls) == 1
+    assert reopened_again.asset_references([asset_id]) == {asset_id: {cid, archived}}
+    assert not projection.exists()
+    assert len(calls) == 2
+    reopened_again.asset_references([asset_id])
+    assert len(calls) == 2
+    reopened_again.save()
+    assert projection.is_file()
+    assert len(calls) == 2
+    final = store_for(directory, pid)
+    assert final.asset_references([asset_id]) == {asset_id: {cid, archived}}
+    assert len(calls) == 2
+
+
+def test_missing_asset_reference_projection_large_archive_loads_lazily(project_env, monkeypatch):
+    projects, pid, session = project_env
+    directory, _ = projects._published_manifest(pid)
+    runs = directory / 'agent-runs'
+    runs.mkdir(parents=True, exist_ok=True)
+    asset_ids = [str(uuid4()) for _ in range(81)]
+    root_cid = str(uuid4())
+    root_message = user_message('root')
+    root_message['assets'] = [{'id': asset_ids[0]}]
+    archived = []
+    archived_cids = {}
+    for index, asset_id in enumerate(asset_ids[1:], start=1):
+        cid = str(uuid4())
+        item = user_message(f'archive {index}')
+        item['assets'] = [{'id': asset_id}]
+        archived.append({'conversationId': cid, 'messages': [item]})
+        archived_cids[asset_id] = cid
+    (runs / 'conversation.json').write_text(json.dumps({
+        'conversationId': root_cid, 'messages': [root_message],
+        'archivedConversations': archived,
+    }), encoding='utf-8')
+    store = store_for(directory, pid)
+    projection = store.references_file
+    projection.unlink()
+    calls = []
+    original = disk_store._scan_asset_references
+
+    def counted(root):
+        calls.append(root)
+        return original(root)
+
+    monkeypatch.setattr(disk_store, '_scan_asset_references', counted)
+    loaded = store_for(directory, pid)
+    assert not calls
+    assert not projection.exists()
+    last = asset_ids[-1]
+    assert loaded.asset_references([last]) == {last: {archived_cids[last]}}
+    assert len(calls) == 1
+    assert loaded.asset_references([last]) == {last: {archived_cids[last]}}
+    assert len(calls) == 1
+
+
+def test_missing_asset_reference_projection_rejected_save_leaves_store_unchanged(project_env):
+    projects, pid, session = project_env
+    directory, _ = projects._published_manifest(pid)
+    store = store_for(directory, pid)
+    cid = store.active
+    asset_id = str(uuid4())
+    message = user_message('existing reference')
+    message['assets'] = [{'id': asset_id}]
+    store.save({'conversationId': cid, 'messages': [message]})
+    store.references_file.unlink()
+    before = {path.relative_to(store.root): path.read_bytes()
+              for path in store.root.rglob('*') if path.is_file()}
+    reopened = store_for(directory, pid)
+
+    class RejectGuard:
+        def __enter__(self):
+            raise ProjectError('会话已过期。', 409, code='session_expired')
+
+        def __exit__(self, *args):
+            return False
+
+    with pytest.raises(ProjectError) as exc:
+        reopened.save(publish_guard=RejectGuard())
+    assert exc.value.code == 'session_expired'
+    after = {path.relative_to(reopened.root): path.read_bytes()
+             for path in reopened.root.rglob('*') if path.is_file()}
+    assert after == before
+    assert not reopened.references_file.exists()
+    reopened.save()
+    assert reopened.references_file.is_file()
+    assert store_for(directory, pid).asset_references([asset_id]) == {asset_id: {cid}}
+
+
+def test_asset_reference_projection_does_not_corrupt_uninitialized_store(project_env):
+    projects, pid, session = project_env
+    directory, _ = projects._published_manifest(pid)
+    root = directory / 'agent-runs' / 'conversations'
+    projection = root / 'asset-references.json'
+    assert projects.conversation_asset_references(pid) == {}
+    assert not projection.exists()
+    store = store_for(directory, pid)
+    assert store.active
+    assert not projection.exists()
+
+def test_conversation_asset_references_skip_superseded_turns_and_partial_lines(tmp_path):
+    from opendirector.agent.conversations import conversation_asset_references
+    streams = tmp_path / 'agent-runs' / 'conversations' / 'streams'
+    streams.mkdir(parents=True)
+    cid = str(uuid4())
+    old_turn, new_turn = str(uuid4()), str(uuid4())
+    old_asset, new_asset, queued_asset = str(uuid4()), str(uuid4()), str(uuid4())
+    old_reply = str(uuid5(UUID(old_turn), 'assistant'))
+    blocks = [
+        {'v': 1, 'type': 'append', 'messages': [
+            {'id': old_turn, 'role': 'user', 'text': 'old', 'status': 'complete',
+             'assets': [{'id': old_asset}]},
+            {'id': old_reply, 'role': 'assistant', 'text': 'reply', 'status': 'complete',
+             'publishedAssets': {'assets': [{'id': old_asset}]}},
+        ]},
+        {'v': 1, 'type': 'append', 'messages': [
+            {'id': new_turn, 'role': 'user', 'text': 'new', 'status': 'complete',
+             'revisionOf': old_turn, 'assets': [{'id': new_asset}]},
+            {'id': str(uuid4()), 'role': 'user', 'text': 'queued', 'status': 'queued',
+             'assets': [{'id': queued_asset}]},
+        ]},
+    ]
+    lines = [json.dumps(block) for block in blocks]
+    lines.append('{"v": 1, "type": "append", "messages": [')
+    lines.append(json.dumps({'v': 1, 'type': 'append', 'messages': [
+        {'id': str(uuid4()), 'role': 'user', 'text': 'after', 'status': 'complete',
+         'assets': [{'id': str(uuid4())}]},
+    ]}))
+    (streams / f'{cid}.jsonl').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    refs = conversation_asset_references(tmp_path)
+    assert new_asset in refs and cid in refs[new_asset]
+    assert old_asset not in refs
+    assert queued_asset not in refs
+    assert len(refs) == 2

@@ -13,6 +13,7 @@ const BY_CODE: Record<string, MessageKey> = {
   agent_cli_exit: "assistant.failure.exit",
   agent_cli_output_invalid: "assistant.failure.output",
   context_budget_exceeded: "assistant.failure.budget",
+  context_budget_overhead_exceeded: "assistant.failure.budgetOverhead",
   pi_compaction_failed: "assistant.failure.compaction",
 };
 

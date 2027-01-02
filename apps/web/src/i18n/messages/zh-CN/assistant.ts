@@ -212,6 +212,8 @@ export const assistant = {
     "Agent 命令行返回了无法识别的内容，本轮没有回复：请检查其版本与本轮轨迹，或改用其他运行时。",
   "assistant.failure.budget":
     "本轮上下文超过请求预算：请先精简当前消息，或移除部分附件或引用；也可新建对话或清理已归档对话后重试。",
+  "assistant.failure.budgetOverhead":
+    "运行时系统说明与预留空间已达到请求预算上限：请提高请求预算（OPENDIRECTOR_CONTEXT_BUDGET_BYTES）后重试。",
   "assistant.failure.compaction":
     "Pi 多次压缩上下文失败，已停止本轮。请新建对话，或切换到上下文和输出上限更大的模型后重试。",
   "assistant.reply.copy": "复制",

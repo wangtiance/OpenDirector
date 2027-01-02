@@ -140,7 +140,7 @@ class JiuwenSwarmRuntime:
         if run.thinking != 'auto':
             raise ProjectError('JiuwenSwarm 的思考级别由本机模型配置管理，请选择自动。')
         await query('protocol.capabilities')
-        selection = {'model': run.runtime_model, 'thinking': run.thinking}
+        selection = run.native_selection({'model': run.runtime_model, 'thinking': run.thinking})
         saved = run.native_session(selection)
         runs = run.directory / 'agent-runs'
         work_turn_id = run.turn_id
@@ -196,7 +196,7 @@ class JiuwenSwarmRuntime:
                         + CLI_DISCOVERY + SUGGESTED_REPLIES
                         + (('\n' + canvas_link_rule()) if session_id else '')
                         + '\n'
-                        + json.dumps(run.messages[-1:] if session_id else run.messages, ensure_ascii=False)),
+                        + json.dumps(run.resume_messages(saved) if session_id else run.messages, ensure_ascii=False)),
                     'agent': {'name': 'opendirector', 'instructions': SYSTEM,
                         'tools': ['skill_tool', 'list_skill', 'read_file', 'bash']},
                     'skills': run.selected_skills, 'mcp': [], 'host_tools': [],

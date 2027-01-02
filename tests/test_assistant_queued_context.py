@@ -221,7 +221,7 @@ def test_a_stopped_reply_with_no_text_is_an_empty_reply_not_a_placeholder(harnes
         assert client.post(path + f"/turns/{ids['一']}/stop").status_code == 200
         frames(running.result(timeout=10))
     frames(turn('二'))
-    assert seen[1] == ('二', [user('一'), ('assistant', '(empty reply)'), user('二', True)])
+    assert seen[1] == ('二', [user('一'), ('assistant', '[interrupted]'), user('二', True)])
 
 
 def test_a_runtime_error_stops_the_chain_and_the_next_turn_keeps_the_boundary(harness):
@@ -233,11 +233,9 @@ def test_a_runtime_error_stops_the_chain_and_the_next_turn_keeps_the_boundary(ha
     assert [item[:2] for item in stored()][:2] == [('user', 'complete'), ('assistant', 'interrupted')]
     failing.clear()
     frames(turn('三'))
-    # The stranded 二 stays queued. 三 starts a new chain and sees 二 as stored history
-    # without a reply, and 二 then runs as the next turn of that chain.
     assert seen[1:] == [
-        ('三', [user('一'), ('assistant', '(empty reply)'), user('二'), user('三', True)]),
-        ('二', [user('一'), ('assistant', '(empty reply)'), user('二', True)]),
+        ('三', [user('一'), ('assistant', '[interrupted]'), user('三', True)]),
+        ('二', [user('一'), ('assistant', '[interrupted]'), user('二', True)]),
     ]
     assert stored() == [('user', 'complete', '一'), ('assistant', 'interrupted', ''), ('user', 'complete', '二'),
                         ('assistant', 'complete', '回复二'), ('user', 'complete', '三'), ('assistant', 'complete', '回复三')]

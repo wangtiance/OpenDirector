@@ -452,7 +452,11 @@ export function CreationAssetList({
       json("POST", { assetIds: ids }),
     );
     const onlyUndo = impact.usage.every((entry) =>
-      entry.reasons.every((reason) => reason.type === "undo_history"),
+      entry.reasons.every(
+        (reason) =>
+          reason.type === "undo_history" ||
+          reason.type === "conversation_reference",
+      ),
     );
     if (!impact.canDelete && onlyUndo)
       impact = await request<Impact>(
@@ -632,13 +636,17 @@ export function CreationAssetList({
                 <p>{t("canvasNodes.assets.deleteDependencies")}</p>
                 <ul>
                   {deleting.impact.usage.flatMap((entry) =>
-                    entry.reasons.map((reason) => (
-                      <li key={`${entry.assetId}:${reason.type}:${reason.id}`}>
-                        {t(labels[reason.type] ?? "canvasNodes.assets.fallback")}{" "}
-                        ·{" "}
-                        {reason.id.slice(0, 8)}
-                      </li>
-                    )),
+                    entry.reasons
+                      .filter(
+                        (reason) => reason.type !== "conversation_reference",
+                      )
+                      .map((reason) => (
+                        <li key={`${entry.assetId}:${reason.type}:${reason.id}`}>
+                          {t(labels[reason.type] ?? "canvasNodes.assets.fallback")}{" "}
+                          ·{" "}
+                          {reason.id.slice(0, 8)}
+                        </li>
+                      )),
                   )}
                 </ul>
               </>

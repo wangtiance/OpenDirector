@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import threading
 import time
+from types import SimpleNamespace
 from uuid import UUID, uuid4, uuid5
 
 from fastapi.testclient import TestClient
@@ -16,6 +17,7 @@ import pytest
 from opendirector.agent.budget import estimate_context
 from opendirector.agent.decisions import AskUserInput, UpdatePlanInput
 from opendirector.agent.native import NativeRuntime
+from opendirector.agent.tools import runtime_instructions
 from opendirector.infrastructure import local_projects, recycle
 from opendirector.infrastructure.creation_projects import CreationProjects
 from opendirector.infrastructure.local_projects import LocalProjects
@@ -26,6 +28,7 @@ from opendirector_api import agent
 pytestmark = pytest.mark.cpu
 runtime_stream = agent.AgentRuntimes.stream
 STOP_STREAM_DEADLINE_SECONDS = 8
+SYSTEM_BYTES = len(runtime_instructions('deepseek').encode('utf-8'))
 
 
 def conversation_dir(tmp_path):
@@ -1026,6 +1029,132 @@ def check_image_reference_reaches_runtime_with_media_metadata(assistant):
     conversation_id = client.get(path).json()['conversationId']
     assert frames(send(client, path, conversation_id, '继续使用刚才的参考'))[-1]['error'] is None
     assert contexts[-1][0]['content'].split('\nReferenced project assets: ', 1)[1].split('\n', 1)[0] == json.dumps(references, ensure_ascii=False)
+
+
+def test_selector_persists_rolling_summary_and_records_author_and_frozen_reference(assistant, monkeypatch, tmp_path):
+    from io import BytesIO
+    from PIL import Image
+    from opendirector.agent.context_selector import SUMMARY_SECTIONS
+
+    client, path, _ = assistant
+    base = path.removesuffix('/assistant')
+    handle = str(uuid4())
+    image = BytesIO()
+    Image.new('RGB', (11, 6), 'orange').save(image, format='PNG')
+    uploaded = client.put(base + '/uploads/' + handle, content=image.getvalue(),
+        headers={'X-Asset-Name': 'frozen.png'})
+    assert uploaded.status_code == 200, uploaded.text
+    imported = client.post(base + '/commands', json={'type': 'asset.import',
+        'commandId': str(uuid4()), 'projectId': base.rsplit('/', 1)[-1],
+        'payload': {'uploadHandle': handle, 'name': 'frozen.png', 'expectedKind': 'image'}})
+    assert imported.status_code == 200, imported.text
+    asset, = client.get(base).json()['assets']
+    cid = client.get(path).json()['conversationId']
+    seen = []
+
+    async def stream(self, run):
+        seen.append(run.messages)
+        yield {'type': 'delta', 'text': f'reply {len(seen)}'}
+
+    monkeypatch.setattr(agent.AgentRuntimes, 'stream', stream)
+    headers = {'X-OpenDirector-Client-Partition': 'client-alpha'}
+    user_ids = []
+    for index in range(1, 8):
+        turn_id = str(uuid4())
+        user_ids.append(turn_id)
+        response = client.post(path + '/turns', headers=headers, json={
+            'id': turn_id, 'runtime': 'default', 'conversationId': cid,
+            'text': f'turn {index}',
+            **({'assets': [asset['id']]} if index == 1 else {}),
+        })
+        assert response.status_code == 200, response.text
+        assert frames(response)[-1]['error'] is None
+
+    messages = client.get(path).json()['messages']
+    first_user, first_reply = messages[0], messages[1]
+    assert first_user['author'] == 'client-alpha'
+    assert first_reply['author'] == 'assistant'
+    assert first_user['assets'][0]['assetRef'] == {
+        'assetId': asset['id'],
+        'revision': asset['revision'],
+        'fingerprint': asset['fingerprint'],
+        'kind': 'image',
+    }
+    assert first_user['assets'][0]['revision'] == asset['revision']
+    assert first_user['assets'][0]['kind'] == 'image'
+    summary_blocks = [block['summary'] for block in (
+        json.loads(line) for line in conversation_stream_path(tmp_path).read_text(encoding='utf-8').splitlines())
+        if block.get('type') == 'summary']
+    assert len(summary_blocks) == 2
+    assert summary_blocks[0]['throughTurnId'] == user_ids[0]
+    assert summary_blocks[0]['turnCount'] == 1
+    assert set(summary_blocks[0]['sections']) == set(SUMMARY_SECTIONS)
+    assert summary_blocks[1]['throughTurnId'] == user_ids[1]
+    assert summary_blocks[1]['turnCount'] == 2
+    assert any('turn 1' in line for line in summary_blocks[1]['sections']['Goal'].splitlines())
+    assert messages[-1]['summaryRef'] == {
+        'id': summary_blocks[1]['id'],
+        'throughTurnId': user_ids[1],
+        'turnCount': 2,
+    }
+    assert seen[-1][0]['role'] == 'system'
+    assert 'Rolling summary checkpoint:' in seen[-1][0]['content']
+    assert 'turn 1' in seen[-1][0]['content']
+
+
+def test_deleted_chat_referenced_asset_is_reported_and_rendered_as_tombstone(assistant, monkeypatch):
+    from io import BytesIO
+    from PIL import Image
+
+    client, path, _ = assistant
+    base = path.removesuffix('/assistant')
+    handle = str(uuid4())
+    image = BytesIO()
+    Image.new('RGB', (8, 8), 'teal').save(image, format='PNG')
+    uploaded = client.put(base + '/uploads/' + handle, content=image.getvalue(),
+        headers={'X-Asset-Name': 'chat-ref.png'})
+    assert uploaded.status_code == 200, uploaded.text
+    imported = client.post(base + '/commands', json={'type': 'asset.import',
+        'commandId': str(uuid4()), 'projectId': base.rsplit('/', 1)[-1],
+        'payload': {'uploadHandle': handle, 'name': 'chat-ref.png', 'expectedKind': 'image'}})
+    assert imported.status_code == 200, imported.text
+    asset, = client.get(base).json()['assets']
+    cid = client.get(path).json()['conversationId']
+    first = client.post(path + '/turns', json={
+        'id': str(uuid4()), 'runtime': 'default', 'conversationId': cid,
+        'text': 'use this', 'assets': [asset['id']]})
+    assert first.status_code == 200 and frames(first)[-1]['error'] is None
+    preview = client.post(base + '/asset-delete-preview', json={'assetIds': [asset['id']]})
+    assert preview.status_code == 200, preview.text
+    impact = preview.json()
+    assert impact['canDelete'] is True
+    usage = impact['usage'][0]
+    assert usage['used'] is True
+    assert {'type': 'conversation_reference', 'id': cid} in usage['reasons']
+    deleted = client.post(base + '/commands', json={
+        'type': 'asset.delete', 'commandId': str(uuid4()), 'projectId': base.rsplit('/', 1)[-1],
+        'payload': {'assetIds': [asset['id']], 'clearHistory': impact['clearsAllUndoRedo']},
+        'expectedVersions': [{'objectType': 'asset', 'id': asset['id'], 'revision': asset['revision']}],
+        'expectedPreview': impact['fingerprint'],
+    })
+    assert deleted.status_code == 200, deleted.text
+    assert deleted.json()['status'] == 'applied'
+    seen = []
+
+    async def stream(self, run):
+        seen.append(run.messages)
+        yield {'type': 'delta', 'text': 'after delete'}
+
+    monkeypatch.setattr(agent.AgentRuntimes, 'stream', stream)
+    second = client.post(path + '/turns', json={
+        'id': str(uuid4()), 'runtime': 'default', 'conversationId': cid, 'text': 'what happened?'})
+    assert second.status_code == 200 and frames(second)[-1]['error'] is None
+    prompt = '\n'.join(item['content'] for item in seen[-1])
+    assert 'tombstone' in prompt
+    assert 'asset_missing' in prompt
+    assert asset['id'] in prompt
+    assert asset['fingerprint'] in prompt
+    assert 'Referenced project assets:' in prompt
 
 
 @pytest.mark.parametrize('failure', ['timeout', 'nonzero', 'still_running', 'bridge_open', 'bridge_stalled'])
@@ -2315,6 +2444,10 @@ def test_context_budget_returns_a_diagnosable_error(tmp_path_factory):
     tmp_path = tmp_path_factory.mktemp('case')
     with pytest.MonkeyPatch.context() as monkeypatch:
         with make_assistant_case(tmp_path, monkeypatch) as assistant:
+            check_context_budget_overhead_error_is_localized(assistant, monkeypatch)
+    tmp_path = tmp_path_factory.mktemp('case')
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        with make_assistant_case(tmp_path, monkeypatch) as assistant:
             check_context_budget_drops_old_turns_before_streaming(assistant, monkeypatch, tmp_path)
     tmp_path = tmp_path_factory.mktemp('case')
     with pytest.MonkeyPatch.context() as monkeypatch:
@@ -2324,7 +2457,7 @@ def test_context_budget_returns_a_diagnosable_error(tmp_path_factory):
 
 def check_context_budget_returns_a_diagnosable_error(assistant, monkeypatch, tmp_path):
     client, path, contexts = assistant
-    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', '4096')
+    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', str(4096 + SYSTEM_BYTES))
     cid = client.get(path).json()['conversationId']
     turn_id = str(uuid4())
     events = frames(send(client, path, cid, 'x' * 6000, turn_id=turn_id))
@@ -2338,13 +2471,13 @@ def check_context_budget_returns_a_diagnosable_error(assistant, monkeypatch, tmp
     assert contexts == []
     timing = json.loads(next(tmp_path.glob(f'**/agent-runs/timing/{turn_id}.json')).read_text())
     budget = timing['summary']['contextBudget']
-    assert (budget['limit'], budget['bytes'] > 4096, budget['omittedTurns']) == (4096, True, 0)
+    assert (budget['limit'], budget['systemBytes'], budget['bytes'] > 4096, budget['omittedTurns']) == (4096 + SYSTEM_BYTES, SYSTEM_BYTES, True, 0)
     assert timing['calls'] == []
 
 
 def check_context_budget_error_is_localized_in_english(assistant, monkeypatch):
     client, path, contexts = assistant
-    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', '4096')
+    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', str(4096 + SYSTEM_BYTES))
     cid = client.get(path).json()['conversationId']
     events = frames(send(client, path, cid, 'x' * 6000, headers={'Accept-Language': 'en-US'}))
     reply = events[-1]['conversation']['messages'][-1]
@@ -2357,9 +2490,23 @@ def check_context_budget_error_is_localized_in_english(assistant, monkeypatch):
     assert contexts == []
 
 
+def check_context_budget_overhead_error_is_localized(assistant, monkeypatch):
+    client, path, contexts = assistant
+    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', '100')
+    cid = client.get(path).json()['conversationId']
+    events = frames(send(client, path, cid, 'brief', headers={'Accept-Language': 'en-US'}))
+    reply = events[-1]['conversation']['messages'][-1]
+    assert reply['status'] == 'interrupted'
+    assert reply['errorCode'] == 'context_budget_overhead_exceeded'
+    assert 'request budget' in reply['error']
+    assert 'Increase the request budget' in reply['error']
+    assert 'Shorten the current message' not in reply['error']
+    assert contexts == []
+
+
 def check_context_budget_drops_old_turns_before_streaming(assistant, monkeypatch, tmp_path):
     client, path, contexts = assistant
-    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', '4000')
+    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', str(4000 + SYSTEM_BYTES))
     cid = client.get(path).json()['conversationId']
     send(client, path, cid, 'a' * 2500)
     turn_id = str(uuid4())
@@ -2371,7 +2518,7 @@ def check_context_budget_drops_old_turns_before_streaming(assistant, monkeypatch
     assert [message['text'] for message in saved if message['role'] == 'user'] == ['a' * 2500, 'b' * 2500]
     timing = json.loads(next(tmp_path.glob(f'**/agent-runs/timing/{turn_id}.json')).read_text())
     budget = timing['summary']['contextBudget']
-    assert (budget['limit'], budget['omittedTurns'], budget['bytes'] <= 4000) == (4000, 1, True)
+    assert (budget['limit'], budget['omittedTurns'], budget['bytes'] <= 4000) == (4000 + SYSTEM_BYTES, 1, True)
     assert timing['summary']['calls'] > 0
 
 
@@ -2379,7 +2526,7 @@ def check_context_budget_omits_the_note_when_only_the_last_message_fits(assistan
     client, path, contexts = assistant
     last = 'b' * 2500
     bare = estimate_context([{'role': 'user', 'content': last}]).bytes
-    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', str(bare))
+    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', str(bare + SYSTEM_BYTES))
     cid = client.get(path).json()['conversationId']
     send(client, path, cid, 'a' * 2500)
     turn_id = str(uuid4())
@@ -2388,7 +2535,7 @@ def check_context_budget_omits_the_note_when_only_the_last_message_fits(assistan
     assert contexts[-1] == [{'role': 'user', 'content': last}]
     timing = json.loads(next(tmp_path.glob(f'**/agent-runs/timing/{turn_id}.json')).read_text())
     budget = timing['summary']['contextBudget']
-    assert (budget['limit'], budget['omittedTurns'], budget['bytes']) == (bare, 1, bare)
+    assert (budget['limit'], budget['omittedTurns'], budget['bytes']) == (bare + SYSTEM_BYTES, 1, bare)
 
 
 def test_context_budget_does_not_resume_native_session_after_trimming(assistant, monkeypatch):
@@ -2402,7 +2549,7 @@ def test_context_budget_does_not_resume_native_session_after_trimming(assistant,
         yield {'type': 'delta', 'text': 'ok'}
 
     monkeypatch.setattr(agent.AgentRuntimes, 'stream', stream)
-    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', '5500')
+    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', str(5500 + SYSTEM_BYTES))
     cid = client.get(path).json()['conversationId']
     send(client, path, cid, 'a' * 4000)
     send(client, path, cid, 'b' * 2500)
@@ -2464,6 +2611,260 @@ def check_native_session_reuse_resets_when_memory_changes(assistant, monkeypatch
     assert len(calls[2]['messages']) > len(calls[0]['messages'])
     saved = json.loads((directory / 'agent-runs' / 'default-sessions' / cid / 'session.json').read_text())
     assert saved['memoryFingerprint'] is None
+
+
+def test_native_session_reuse_resets_when_state_or_asset_tombstone_changes(assistant, monkeypatch, tmp_path):
+    from io import BytesIO
+    from PIL import Image
+
+    client, path, _ = assistant
+    base = path.removesuffix('/assistant')
+    pid = base.rsplit('/', 1)[-1]
+    handle = str(uuid4())
+    image = BytesIO()
+    Image.new('RGB', (9, 9), 'navy').save(image, format='PNG')
+    uploaded = client.put(base + '/uploads/' + handle, content=image.getvalue(),
+        headers={'X-Asset-Name': 'state-ref.png'})
+    assert uploaded.status_code == 200, uploaded.text
+    imported = client.post(base + '/commands', json={'type': 'asset.import',
+        'commandId': str(uuid4()), 'projectId': pid,
+        'payload': {'uploadHandle': handle, 'name': 'state-ref.png', 'expectedKind': 'image'}})
+    assert imported.status_code == 200, imported.text
+    asset, = client.get(base).json()['assets']
+    cid = client.get(path).json()['conversationId']
+    calls = []
+
+    async def stream(self, run):
+        saved = run.native_session({})
+        calls.append({
+            'resumed': saved['sessionId'] if saved else None,
+            'mode': saved.get('resumeMode') if saved else None,
+            'messages': [dict(item) for item in run.messages],
+            'dispatched': [dict(item) for item in (run.resume_messages(saved) if saved else run.messages)],
+        })
+        run.save_native_session('native-session', {})
+        yield {'type': 'delta', 'text': f'reply {len(calls)}'}
+
+    monkeypatch.setattr(agent.AgentRuntimes, 'stream', stream)
+    spec = SimpleNamespace(id=uuid4(), kind='video', purpose='generation',
+        modelConfigId=None, prompt='keep this', currentResultId=None)
+    state = {'cursor': 40}
+    original = agent.select_context
+
+    def select(history, *, snapshot, **kwargs):
+        return original(history, snapshot=SimpleNamespace(
+            jobs=(), generationSpecs=(spec,), eventCursor=state['cursor']), **kwargs)
+
+    monkeypatch.setattr(agent, 'select_context', select)
+
+    def turn(text, **extra):
+        response = client.post(path + '/turns', json={
+            'id': str(uuid4()), 'runtime': 'default', 'conversationId': cid,
+            'text': text, **extra})
+        assert response.status_code == 200, response.text
+        assert frames(response)[-1]['error'] is None
+
+    turn('first', assets=[asset['id']])
+    state['cursor'] = 41
+    turn('second')
+    turn('third')
+    preview = client.post(base + '/asset-delete-preview', json={'assetIds': [asset['id']]})
+    assert preview.status_code == 200, preview.text
+    impact = preview.json()
+    assert impact['canDelete'] is True
+    deleted = client.post(base + '/commands', json={
+        'type': 'asset.delete', 'commandId': str(uuid4()), 'projectId': pid,
+        'payload': {'assetIds': [asset['id']], 'clearHistory': impact['clearsAllUndoRedo']},
+        'expectedVersions': [{'objectType': 'asset', 'id': asset['id'], 'revision': asset['revision']}],
+        'expectedPreview': impact['fingerprint'],
+    })
+    assert deleted.status_code == 200, deleted.text
+    assert deleted.json()['status'] == 'applied'
+    turn('fourth')
+    assert calls[0]['resumed'] is None
+    assert '"eventCursor": 40' in calls[0]['messages'][0]['content']
+    assert calls[1]['resumed'] == 'native-session'
+    assert calls[1]['mode'] == 'delta'
+    assert [item['role'] for item in calls[1]['dispatched']] == ['system', 'user']
+    assert '"eventCursor": 41' in calls[1]['dispatched'][0]['content']
+    assert '"eventCursor": 40' not in calls[1]['dispatched'][0]['content']
+    assert calls[1]['dispatched'][-1]['content'].endswith('second')
+    assert calls[2]['resumed'] == 'native-session'
+    assert calls[2]['mode'] in {'append', 'delta'}
+    assert [item['role'] for item in calls[2]['dispatched']] == ['user']
+    assert calls[2]['dispatched'][-1]['content'].endswith('third')
+    assert calls[3]['resumed'] is None
+    prompt = '\n'.join(item['content'] for item in calls[3]['messages'])
+    assert 'tombstone' in prompt
+    assert 'asset_missing' in prompt
+
+
+
+def test_native_session_resumes_with_summary_delta_past_four_turns(assistant, monkeypatch):
+    client, path, _ = assistant
+    calls = []
+
+    async def stream(self, run):
+        saved = run.native_session({})
+        calls.append({
+            'resumed': saved['sessionId'] if saved else None,
+            'mode': saved.get('resumeMode') if saved else None,
+            'dispatched': [dict(item) for item in (run.resume_messages(saved) if saved else run.messages)],
+        })
+        run.save_native_session('native-session', {})
+        yield {'type': 'delta', 'text': f'reply {len(calls)}'}
+
+    monkeypatch.setattr(agent.AgentRuntimes, 'stream', stream)
+    cid = client.get(path).json()['conversationId']
+    for index in range(7):
+        response = client.post(path + '/turns', json={
+            'id': str(uuid4()), 'runtime': 'default', 'conversationId': cid,
+            'text': f'turn {index}'})
+        assert response.status_code == 200, response.text
+        assert frames(response)[-1]['error'] is None
+    assert calls[0]['resumed'] is None
+    assert all(call['resumed'] == 'native-session' for call in calls[1:])
+    assert calls[5]['mode'] == 'delta'
+    assert calls[6]['mode'] == 'delta'
+    for index in (5, 6):
+        dispatched = calls[index]['dispatched']
+        assert [item['role'] for item in dispatched] == ['system', 'user']
+        assert dispatched[0]['content'].startswith('Rolling summary checkpoint:')
+        assert dispatched[-1]['content'].endswith(f'turn {index}')
+
+
+def test_persisted_summary_resets_when_covered_turn_is_revised(assistant, monkeypatch, tmp_path):
+    client, path, _ = assistant
+    base = path.removesuffix('/assistant')
+    pid = base.rsplit('/', 1)[-1]
+    cid = client.get(path).json()['conversationId']
+    calls = []
+
+    async def stream(self, run):
+        saved = run.native_session({})
+        calls.append({
+            'resumed': saved['sessionId'] if saved else None,
+            'messages': [dict(item) for item in run.messages],
+        })
+        run.save_native_session('native-session', {})
+        yield {'type': 'delta', 'text': f'reply {len(calls)}'}
+
+    monkeypatch.setattr(agent.AgentRuntimes, 'stream', stream)
+    texts = ['OLD-COVERED', 'turn 1', 'turn 2', 'turn 3', 'turn 4', 'turn 5', 'turn 6']
+    for text in texts:
+        response = client.post(path + '/turns', json={
+            'id': str(uuid4()), 'runtime': 'default', 'conversationId': cid, 'text': text})
+        assert response.status_code == 200, response.text
+        assert frames(response)[-1]['error'] is None
+    assert calls[-1]['resumed'] == 'native-session'
+    assert calls[-1]['messages'][0]['content'].startswith('Rolling summary checkpoint:')
+    assert 'OLD-COVERED' in calls[-1]['messages'][0]['content']
+    project_dir = conversation_dir(tmp_path).parent.parent
+    store = disk_store.ConversationIndex(project_dir, UUID(pid))
+    current = store.get(cid)
+    messages = current['messages']
+    assert messages[0]['text'] == 'OLD-COVERED'
+    messages[0] = {**messages[0], 'text': 'REVISED-COVERED'}
+    store.save({**current, 'messages': messages})
+
+    response = client.post(path + '/turns', json={
+        'id': str(uuid4()), 'runtime': 'default', 'conversationId': cid, 'text': 'after revision'})
+    assert response.status_code == 200, response.text
+    assert frames(response)[-1]['error'] is None
+    last = calls[-1]
+    assert last['resumed'] is None
+    payload = '\n'.join(item['content'] for item in last['messages'])
+    assert 'REVISED-COVERED' in payload
+    assert 'OLD-COVERED' not in payload
+
+def test_native_session_reuse_with_model_preferences_across_turns(assistant, monkeypatch):
+    client, path, _ = assistant
+    calls = []
+
+    async def stream(self, run):
+        saved = run.native_session({})
+        calls.append({
+            'resumed': saved['sessionId'] if saved else None,
+            'mode': saved.get('resumeMode') if saved else None,
+            'last': run.messages[-1]['content'],
+        })
+        run.save_native_session('native-session', {})
+        yield {'type': 'delta', 'text': 'ok'}
+
+    monkeypatch.setattr(agent.AgentRuntimes, 'stream', stream)
+    cid = client.get(path).json()['conversationId']
+    for text in ['first preference turn', 'second preference turn']:
+        response = _memory_turn(client, path, cid, text, modelSelections={'image': 'cfg-a'})
+        assert frames(response)[-1]['error'] is None
+    assert calls[0]['resumed'] is None
+    assert calls[1]['resumed'] == 'native-session'
+    assert calls[1]['mode'] == 'append'
+    assert all('User model preferences for this turn:' in call['last'] for call in calls)
+    assert all('"image"' in call['last'] for call in calls)
+    messages = client.get(path).json()['messages']
+    assert messages[0]['text'] == 'first preference turn'
+    assert all('User model preferences' not in (message.get('text') or '') for message in messages)
+
+
+def test_native_session_rebuilds_after_unsaved_failed_turn(assistant, monkeypatch):
+    from io import BytesIO
+    from PIL import Image
+
+    client, path, _ = assistant
+    base = path.removesuffix('/assistant')
+    pid = base.rsplit('/', 1)[-1]
+    handle = str(uuid4())
+    image = BytesIO()
+    Image.new('RGB', (9, 9), 'navy').save(image, format='PNG')
+    uploaded = client.put(base + '/uploads/' + handle, content=image.getvalue(),
+        headers={'X-Asset-Name': 'failed-ref.png'})
+    assert uploaded.status_code == 200, uploaded.text
+    imported = client.post(base + '/commands', json={'type': 'asset.import',
+        'commandId': str(uuid4()), 'projectId': pid,
+        'payload': {'uploadHandle': handle, 'name': 'failed-ref.png', 'expectedKind': 'image'}})
+    assert imported.status_code == 200, imported.text
+    asset, = client.get(base).json()['assets']
+    cid = client.get(path).json()['conversationId']
+    calls = []
+
+    async def stream(self, run):
+        saved = run.native_session({})
+        calls.append({
+            'resumed': saved['sessionId'] if saved else None,
+            'mode': saved.get('resumeMode') if saved else None,
+            'messages': [dict(item) for item in run.messages],
+        })
+        if len(calls) == 2:
+            yield {'type': 'delta', 'text': 'B partial failure marker'}
+            yield {'type': 'tool', 'id': 'b-tool', 'name': 'read_project',
+                   'status': 'failed', 'error': 'B-tool-boom', 'errorCode': 'read_failed'}
+            raise RuntimeError('B stream failed')
+        run.save_native_session('native-session', {})
+        yield {'type': 'delta', 'text': f'reply {len(calls)}'}
+
+    monkeypatch.setattr(agent.AgentRuntimes, 'stream', stream)
+    first = send(client, path, cid, 'first turn')
+    assert frames(first)[-1]['conversation']['messages'][-1]['status'] == 'complete'
+    failed = client.post(path + '/turns', json={'id': str(uuid4()), 'runtime': 'default',
+        'conversationId': cid, 'text': 'second turn', 'assets': [asset['id']]})
+    assert failed.status_code == 200, failed.text
+    failure_events = frames(failed)
+    assert failure_events[-1]['error'] is not None
+    assert failure_events[-1]['conversation']['messages'][-1]['status'] == 'interrupted'
+    third = send(client, path, cid, 'third turn')
+    assert frames(third)[-1]['conversation']['messages'][-1]['status'] == 'complete'
+    assert calls[0]['resumed'] is None
+    assert calls[1]['resumed'] == 'native-session'
+    assert calls[2]['resumed'] is None
+    assert calls[2]['mode'] is None
+    payload = '\n'.join(item['content'] for item in calls[2]['messages'])
+    assert 'second turn' in payload
+    assert 'B partial failure marker' in payload
+    assert '[status: interrupted]' in payload
+    assert '"status": "failed"' in payload
+    assert '"errorCode": "read_failed"' in payload
+    assert '"error": "B-tool-boom"' in payload
+    assert asset['id'] in payload
 
 
 def test_legacy_native_session_without_memory_fingerprint_is_not_resumed(assistant, monkeypatch, tmp_path):
@@ -2965,12 +3366,12 @@ def check_memory_auto_does_not_schedule_injected_event_when_context_budget_fails
     monkeypatch.setattr(agent.Conversations, 'record_memory_event', record)
     last = 'budget failure turn'
     bare = estimate_context([{'role': 'user', 'content': last}]).bytes
-    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', str(bare))
+    monkeypatch.setenv('OPENDIRECTOR_CONTEXT_BUDGET_BYTES', str(bare + SYSTEM_BYTES))
     turn_id = str(uuid4())
     response = _memory_turn(client, path, cid, last, turn_id=turn_id)
     reply = frames(response)[-1]['conversation']['messages'][-1]
     assert reply['status'] == 'interrupted'
-    assert reply['errorCode'] == 'context_budget_exceeded'
+    assert reply['errorCode'] == 'context_budget_overhead_exceeded'
     assert contexts == []
     arrived.wait(0.5)
     assert not [event for event in recorded

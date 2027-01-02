@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import tempfile
+from pathlib import Path
 from contextlib import ExitStack, nullcontext
 from uuid import UUID, uuid4, uuid5
 
@@ -49,6 +50,7 @@ DRAFT_DEFAULTS = {
 STORAGE_KEYS = {'conversationId', 'messages', 'version', 'archivedConversations', '_queueSeq',
                 'queueSeq', 'clientId'}
 DEFAULT_CLIENT = 'default'
+SUMMARY_HISTORY_LIMIT = 4
 CLIENT_PATTERN = re.compile(r'^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$')
 HASHED_CLIENT_PATTERN = re.compile(r'^h-[0-9a-f]{32}$')
 WINDOWS_RESERVED_NAMES = {'con', 'prn', 'aux', 'nul',
@@ -187,6 +189,168 @@ def _streaming_ids(messages):
             if message.get('role') == 'assistant' and message.get('status') == 'streaming']
 
 
+def _message_asset_ids(message):
+    if message.get('status') in {'queued', 'cancelled'}:
+        return set()
+    ids = set()
+    def take(value):
+        if isinstance(value, dict):
+            value = value.get('assetId') or value.get('id')
+        if value is not None and str(value):
+            ids.add(str(value))
+    for reference in message.get('turnReferences') or []:
+        if isinstance(reference, dict):
+            take(reference.get('asset'))
+    for attachment in message.get('assets') or []:
+        if isinstance(attachment, dict):
+            frozen = attachment.get('assetRef')
+            take(frozen if isinstance(frozen, dict) else attachment)
+    for part in message.get('content') or []:
+        if isinstance(part, dict) and part.get('type') == 'reference':
+            take(part.get('assetId'))
+    published = message.get('publishedAssets')
+    if isinstance(published, dict):
+        for asset in published.get('assets') or []:
+            take(asset)
+    return ids
+
+
+def _conversation_asset_ids(messages):
+    gone = superseded_turn_ids(messages)
+    reply_ids = set()
+    for turn_id in gone:
+        try:
+            reply_ids.add(str(uuid5(UUID(turn_id), 'assistant')))
+        except (TypeError, ValueError):
+            continue
+    result = set()
+    for message in messages:
+        if not isinstance(message, dict):
+            continue
+        message_id = str(message.get('id'))
+        if message_id in gone or message_id in reply_ids:
+            continue
+        result.update(_message_asset_ids(message))
+    return result
+
+
+def _references_payload(asset_map, conversation_map):
+    assets = {}
+    for asset_id, cids in asset_map.items():
+        values = sorted(str(cid) for cid in cids)
+        if values:
+            assets[str(asset_id)] = values
+    conversations = {}
+    for cid, assets_for_cid in conversation_map.items():
+        values = sorted(str(asset_id) for asset_id in assets_for_cid)
+        if values:
+            conversations[str(cid)] = values
+    return {'version': 1, 'assets': assets, 'conversations': conversations}
+
+
+def _read_references_file(path):
+    try:
+        data = read_json(path)
+    except (OSError, ValueError, ProjectError):
+        return None
+    if not isinstance(data, dict) or data.get('version') != 1:
+        return None
+    assets = data.get('assets')
+    conversations = data.get('conversations')
+    if not isinstance(assets, dict) or not isinstance(conversations, dict):
+        return None
+    asset_map = {}
+    for asset_id, cids in assets.items():
+        if not isinstance(asset_id, str) or not isinstance(cids, list) or not all(
+                isinstance(cid, str) for cid in cids):
+            return None
+        asset_map[asset_id] = set(cids)
+    conversation_map = {}
+    for cid, ids in conversations.items():
+        if not isinstance(cid, str) or not isinstance(ids, list) or not all(
+                isinstance(asset_id, str) for asset_id in ids):
+            return None
+        conversation_map[cid] = set(ids)
+    return asset_map, conversation_map
+
+
+def _scan_asset_references(root):
+    paths = []
+    streams = root / 'streams'
+    if streams.is_dir():
+        paths.extend((path, path.stem) for path in streams.glob('*.jsonl'))
+    archive = root / 'archive'
+    if archive.is_dir():
+        paths.extend((path, path.parent.name) for path in archive.glob('*/stream.jsonl'))
+    result = {}
+    for path, conversation_id in paths:
+        try:
+            blocks = []
+            for line in path.read_text(encoding='utf-8').splitlines():
+                if not line.strip():
+                    continue
+                try:
+                    blocks.append(json.loads(line))
+                except json.JSONDecodeError:
+                    continue
+            messages, _ = _fold_blocks(blocks)
+        except Exception:
+            continue
+        for asset_id in _conversation_asset_ids(messages):
+            result.setdefault(asset_id, set()).add(str(conversation_id))
+    return result
+
+
+def _conversation_reference_map(asset_map):
+    conversation_map = {}
+    for asset_id, cids in asset_map.items():
+        for cid in cids:
+            conversation_map.setdefault(cid, set()).add(asset_id)
+    return conversation_map
+
+
+def _persist_asset_references(root, asset_map, conversation_map):
+    try:
+        root.mkdir(parents=True, exist_ok=True)
+        with staged_json(root / 'asset-references.json',
+                         _references_payload(asset_map, conversation_map)) as publish:
+            publish()
+        sync_directory(root)
+    except (OSError, ProjectError):
+        pass
+
+
+def rebuild_asset_references(directory):
+    root = Path(directory) / 'agent-runs' / 'conversations'
+    asset_map = _scan_asset_references(root)
+    if not (root / 'state.json').is_file():
+        return asset_map
+    conversation_map = _conversation_reference_map(asset_map)
+    _persist_asset_references(root, asset_map, conversation_map)
+    return asset_map
+
+
+def load_asset_references_index(directory):
+    root = Path(directory) / 'agent-runs' / 'conversations'
+    return _read_references_file(root / 'asset-references.json')
+
+
+def conversation_asset_references(directory, asset_ids=None, loaded=None):
+    root = Path(directory) / 'agent-runs' / 'conversations'
+    if loaded is None:
+        loaded = _read_references_file(root / 'asset-references.json')
+    if loaded is not None:
+        asset_map, _ = loaded
+        requested = {str(item) for item in asset_ids} if asset_ids is not None else None
+        return {asset_id: set(cids) for asset_id, cids in asset_map.items()
+                if requested is None or asset_id in requested}
+    result = _scan_asset_references(root)
+    requested = {str(item) for item in asset_ids} if asset_ids is not None else None
+    if requested is not None:
+        result = {asset_id: cids for asset_id, cids in result.items() if asset_id in requested}
+    return result
+
+
 def _fold_blocks(blocks):
     messages = []
     summaries = []
@@ -238,6 +402,8 @@ def _fold_blocks(blocks):
                     positions = _index_messages(messages)
         elif kind == 'summary':
             summaries.append(block.get('summary'))
+            if len(summaries) > SUMMARY_HISTORY_LIMIT:
+                del summaries[0]
         else:
             raise _corrupt()
     return messages, summaries
@@ -320,6 +486,7 @@ class ConversationIndex:
         self.file = child(self.root, 'index.json')
         self.state_file = child(self.root, 'state.json')
         self.summaries_file = child(self.root, 'summaries.json')
+        self.references_file = child(self.root, 'asset-references.json')
         self.migration_file = child(self.root, 'migration.json')
         self.journal_file = child(self.root, 'publication.json')
         self.streams_dir = child(self.root, 'streams')
@@ -339,6 +506,10 @@ class ConversationIndex:
         self._state = {}
         self._disk_messages = {}
         self._summary_blocks = {}
+        self._asset_references = {}
+        self._conversation_references = {}
+        self._references_loaded = False
+        self._references_projection_valid = False
         self._initialized = False
         if self.journal_file.exists():
             self._recover_publication()
@@ -373,7 +544,7 @@ class ConversationIndex:
             self._blank()
 
     def _has_v3_artifacts(self):
-        if self.summaries_file.exists():
+        if self.summaries_file.exists() or self.references_file.exists():
             return True
         for folder in (self.streams_dir, self.drafts_dir, self.archive_dir):
             try:
@@ -387,7 +558,7 @@ class ConversationIndex:
         for folder in (self.streams_dir, self.drafts_dir, self.archive_dir):
             if folder.exists():
                 shutil.rmtree(folder)
-        for path in (self.summaries_file, self.state_file):
+        for path in (self.summaries_file, self.state_file, self.references_file):
             path.unlink(missing_ok=True)
         self._cleanup_temps(self.root)
 
@@ -398,6 +569,10 @@ class ConversationIndex:
         self._state = {'activeTurn': None, 'queues': {}}
         self._disk_messages = {cid: []}
         self._summary_blocks = {cid: []}
+        self._asset_references = {}
+        self._conversation_references = {}
+        self._references_loaded = True
+        self._references_projection_valid = False
         self.data['items'][cid] = self._stored_item(cid)
 
     @staticmethod
@@ -548,6 +723,16 @@ class ConversationIndex:
                      'aliases': {str(k): str(v) for k, v in aliases.items()},
                      'turnId': {str(k): str(v) for k, v in turns.items()},
                      'deletingIds': [str(item) for item in deleting]}
+        loaded = _read_references_file(self.references_file)
+        if loaded is None:
+            self._asset_references = {}
+            self._conversation_references = {}
+            self._references_loaded = False
+            self._references_projection_valid = False
+        else:
+            self._asset_references, self._conversation_references = loaded
+            self._references_loaded = True
+            self._references_projection_valid = True
         self._initialized = True
 
     def _migrate_v1(self):
@@ -650,6 +835,8 @@ class ConversationIndex:
             normalized_turns = dict(turns)
             disk_messages = {}
             summary_blocks = {}
+            asset_references = {}
+            conversation_references = {}
             for value in entries:
                 cid = value['conversationId']
                 messages = value['messages']
@@ -657,6 +844,11 @@ class ConversationIndex:
                 write_jsonl(self._stream_path(cid), blocks)
                 disk_messages[cid] = messages
                 summary_blocks[cid] = []
+                refs = _conversation_asset_ids(messages)
+                if refs:
+                    conversation_references[cid] = refs
+                    for asset_id in refs:
+                        asset_references.setdefault(asset_id, set()).add(cid)
                 custom = (value.get('title') or '').strip() or None
                 revision = value.get('revision', 0)
                 if not isinstance(revision, int) or isinstance(revision, bool) or revision < 0:
@@ -695,13 +887,19 @@ class ConversationIndex:
                          'deletingIds': [item for item in deleting if item not in order]}
             self._disk_messages = disk_messages
             self._summary_blocks = summary_blocks
+            self._asset_references = asset_references
+            self._conversation_references = conversation_references
+            self._references_loaded = True
+            self._references_projection_valid = True
             for cid in order:
                 self.data['items'][cid] = self._stored_item(cid)
             summaries = {'version': 3, 'items': copy.deepcopy(self.data['items']),
                          'meta': self._meta, 'aliases': self.data['aliases'], 'turnId': self.data['turnId']}
             state = {'version': 3, 'activeId': active_cid, 'activeTurn': self._state['activeTurn'],
                      'queues': self._state['queues'], 'deletingIds': self.data['deletingIds']}
-            for path, payload in ((self.summaries_file, summaries), (self.state_file, state)):
+            references = _references_payload(asset_references, conversation_references)
+            for path, payload in ((self.summaries_file, summaries), (self.state_file, state),
+                                  (self.references_file, references)):
                 with staged_json(path, payload) as publish:
                     publish()
                 sync_directory(self.root)
@@ -1247,6 +1445,30 @@ class ConversationIndex:
             else:
                 stored_item = self.data['items'].get(key)
                 new_items[key] = dict(stored_item) if stored_item else self._stored_item(key)
+        references_changed = not self._references_projection_valid
+        if references_changed or (new_messages is not None and cid is not None):
+            self._ensure_asset_references()
+        new_asset_references = self._asset_references
+        new_conversation_references = self._conversation_references
+        if new_messages is not None and cid is not None:
+            desired = _conversation_asset_ids(new_messages)
+            old = self._conversation_references.get(cid, set())
+            if desired != old:
+                new_asset_references = {asset_id: set(cids) for asset_id, cids in self._asset_references.items()}
+                new_conversation_references = {key: set(value) for key, value in self._conversation_references.items()}
+                for asset_id in old - desired:
+                    owners = new_asset_references.get(asset_id)
+                    if owners is not None:
+                        owners.discard(cid)
+                        if not owners:
+                            new_asset_references.pop(asset_id, None)
+                for asset_id in desired - old:
+                    new_asset_references.setdefault(asset_id, set()).add(cid)
+                if desired:
+                    new_conversation_references[cid] = desired
+                else:
+                    new_conversation_references.pop(cid, None)
+                references_changed = True
         summaries = {'version': 3, 'items': new_items, 'meta': new_meta,
                      'aliases': new_aliases, 'turnId': new_turns}
         state = {'version': 3, 'activeId': new_active, 'activeTurn': active_turn,
@@ -1262,6 +1484,8 @@ class ConversationIndex:
             changed_files.append(self.summaries_file)
         if state_changed:
             changed_files.append(self.state_file)
+        if references_changed:
+            changed_files.append(self.references_file)
         journal_needed = (stream_patch is not None or ensure_stream or bool(remove_cid)
                           or len(changed_files) > 1)
         writes = []
@@ -1278,6 +1502,9 @@ class ConversationIndex:
                 stage(self.summaries_file, summaries)
             if state_changed:
                 stage(self.state_file, state)
+            if references_changed:
+                stage(self.references_file,
+                      _references_payload(new_asset_references, new_conversation_references))
             journal_payload = None
             committed = False
             try:
@@ -1354,20 +1581,40 @@ class ConversationIndex:
             self._disk_messages.pop(remove_cid, None)
             self._meta.pop(remove_cid, None)
             self._summary_blocks.pop(remove_cid, None)
+        if references_changed:
+            self._asset_references = new_asset_references
+            self._conversation_references = new_conversation_references
+            self._references_projection_valid = True
         self._initialized = True
 
     def append_summary(self, conversation_id, summary, publish_guard=None):
         cid = self.resolve(conversation_id)
         if cid not in self.data['items'] or cid in self.data['deletingIds']:
             raise ProjectError('对话不存在。', 404)
+        self._messages(cid)
+        summaries = self._summary_blocks.setdefault(cid, [])
         block = {'v': 1, 'type': 'summary', 'summary': copy.deepcopy(summary)}
         with publish_guard if publish_guard is not None else nullcontext():
             self._append_stream(self._stream_path(cid), block)
-        self._summary_blocks.setdefault(cid, []).append(block['summary'])
+            summaries.append(block['summary'])
+            if len(summaries) > SUMMARY_HISTORY_LIMIT:
+                del summaries[:len(summaries) - SUMMARY_HISTORY_LIMIT]
         try:
             sync_directory(self.streams_dir)
         except OSError:
             pass
+
+    def _ensure_asset_references(self):
+        if not self._references_loaded:
+            self._asset_references = _scan_asset_references(self.root)
+            self._conversation_references = _conversation_reference_map(self._asset_references)
+            self._references_loaded = True
+
+    def asset_references(self, asset_ids=None):
+        requested = {str(item) for item in asset_ids} if asset_ids is not None else None
+        self._ensure_asset_references()
+        return {asset_id: set(cids) for asset_id, cids in self._asset_references.items()
+                if requested is None or asset_id in requested}
 
     def summary_blocks(self, conversation_id):
         cid = self.resolve(conversation_id)

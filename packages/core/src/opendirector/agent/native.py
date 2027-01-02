@@ -431,13 +431,14 @@ class NativeRuntime:
         directory, config, context = run.directory, run.config, run.messages
         selected, thinking = run.selected_skills, run.thinking
         runtime, runtime_model, catalog = (bundled_engine() if run.runtime == 'default' else run.runtime), run.runtime_model, run.skills
-        selection = {'model': runtime_model, 'thinking': thinking}
+        selection = run.native_selection({'model': runtime_model, 'thinking': thinking})
         embedded_pi = run.runtime == 'default' and runtime == 'pi'
         if embedded_pi:
             selection['engine'] = runtime
         if config:
             selection.update(config=config.get('id'), modelId=config['modelId'])
-        session_id = run.native_session_id(selection)
+        saved_session = run.native_session(selection)
+        session_id = saved_session['sessionId'] if saved_session else None
         session_directory = run.native_session_directory() if session_id else None
         if session_id and session_directory is None:
             # Unverifiable session directories cannot be resumed. Preserve the
@@ -451,6 +452,7 @@ class NativeRuntime:
             # Retain the validated workspace while rebuilding a missing native
             # conversation from the full authoritative history.
             session_id = None
+        dispatch_context = run.resume_messages(saved_session) if session_id else context
         queue = _RunQueue(maxsize=128)
         pending = set()
         token = secrets.token_urlsafe(32)
@@ -559,7 +561,7 @@ class NativeRuntime:
                     + mode_guidance
                     + (SUGGESTED_REPLIES if include_suggestions else '')
                     + (('\n' + canvas_link_rule()) if session_id else ''))
-                prompt = execution_context + '\n' + json.dumps(context[-1:] if session_id else context, ensure_ascii=False)
+                prompt = execution_context + '\n' + json.dumps(dispatch_context, ensure_ascii=False)
                 skill_instruction = ''
                 if selected:
                     name = selected[0]
@@ -654,8 +656,10 @@ class NativeRuntime:
                                 blocks.append(skill_instruction)
                             if not session_id and context[:-1]:
                                 blocks.append('Conversation history\n' + json.dumps(context[:-1], ensure_ascii=False))
-                            if context:
-                                blocks.append('Current user request\n' + context[-1]['content'])
+                            if dispatch_context[:-1]:
+                                blocks.append('Context update\n' + json.dumps(dispatch_context[:-1], ensure_ascii=False))
+                            if dispatch_context:
+                                blocks.append('Current user request\n' + dispatch_context[-1]['content'])
                             try:
                                 reported_session = await deepseek.run(
                                     process, work, blocks, runtime_model, thinking, deepseek_server, observe,

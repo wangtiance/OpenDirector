@@ -1089,6 +1089,14 @@
         "gate"
       ],
       "note": "Deterministic revision advance between helper read and command write verifies one rejected history.undo retries with fresh revision while preserving viewport, selection and focus."
+    },
+    {
+      "file": "agent/asset_reference_delete.mjs",
+      "fixture": true,
+      "lanes": [
+        "extendedFixture"
+      ],
+      "note": "Needs --assistant-fixture services. A chat-referenced asset remains deletable, the confirmation hides nonblocking conversation references, and reload confirms asset absence while the persisted frozen chat reference remains; selector tests cover tombstone rendering."
     }
   ]
 }

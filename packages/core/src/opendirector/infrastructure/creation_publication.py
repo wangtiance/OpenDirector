@@ -317,6 +317,23 @@ class CommitPublication:
                 self._conv_locks[key] = lock
             return lock
 
+    def conversation_asset_references(self, project_id, asset_ids=None):
+        from opendirector.agent.conversations import (
+            conversation_asset_references,
+            load_asset_references_index,
+            rebuild_asset_references,
+        )
+        path, _ = self._published_manifest(project_id)
+        loaded = load_asset_references_index(path)
+        if loaded is not None:
+            return conversation_asset_references(path, asset_ids=asset_ids, loaded=loaded)
+        with self._conv_lock(project_id):
+            loaded = load_asset_references_index(path)
+            if loaded is None:
+                rebuild_asset_references(path)
+                loaded = load_asset_references_index(path)
+            return conversation_asset_references(path, asset_ids=asset_ids, loaded=loaded)
+
     def _temporary(self, intent):
         # Compact UUIDs retain both identities while keeping Windows staging
         # paths short enough for the longer application name.
